@@ -33,11 +33,15 @@ But in reality some of us work in a kitchen that looks more like this:
 
 # Why do we want to clean up our code base and make it hyper modern?
 
+> The most important thing I have done as a programmer in recent years is to aggressively pursue static code analysis. Even more valuable than the hundreds of serious bugs I have prevented with it, is the change in mindset about the way I view software reliability and code quality.
+> -- <cite>[John Carmack](https://en.wikipedia.org/wiki/John_Carmack)</cite>
+
 Clean consistent code minimizes context switches.
 If our code looks the same everywhere we need  less mental overhead to switch in between different code styles.
 A 'LEAN' principle is to eliminate waste sorry to reduce friction, this helps us with it.
 The Broken Window Theory suggests that when bad behavior is not corrected immediately, it shows people that there is no downside to breaking the rules, practices or standards. If there is no negative outcome, cutting corners becomes acceptable and in time quality always decreases.
 Most engineers have heard of the 'boy-scout rule': 'Always leave the code better than you found it.' it's much easier to leave the place in a better state than you found it if you found it in good condition in the first place.
+
 ![xkcd Code Quality 2](https://imgs.xkcd.com/comics/code_quality_2.png)
 
 # How do we start to improve the quality of our code?
@@ -59,16 +63,24 @@ Alternatives to `black` are [autoflake](https://github.com/myint/autoflake), [pr
 
 [pyupgrade](https://github.com/asottile/pyupgrade) and [flynt](https://github.com/ikamensh/flynt) are examples of tools that modify your code base from earlier python versions into the newest python syntax, rewriting all string formats into f-strings and similar things.
 
-Ultimately we want to test our code with `flake8` and plugins to enforce a more consistent code style and to encourage best practices.
+Ultimately we want to test our code with [Flake8](https://flake8.pycqa.org/en/latest/) and [plugins](https://github.com/DmytroLitvinov/awesome-flake8-extensions) to enforce a more consistent code style and to encourage best practices.
 When you first introduce `flake8` or a new plug-in commonly you have a lot of violations that you can silence with a `#noqa` comment.
-When you first introduce a new `flake8` plugin, you will likely have a lot of violations, which you silence with `#noqa` comments. Over time these comments will become obsolete because you fixed the. `yesqa` will automatically remove these unnecessary `#noqa` comments.
+When you first introduce a new `flake8` plugin, you will likely have a lot of violations, which you silence with `#noqa` comments. Over time these comments will become obsolete because you fixed the. [yesqa](https://github.com/asottile/yesqa#yesqa) will automatically remove these unnecessary `#noqa` comments.
 
-A more modern alternative for `flake8` is `Ruff`: `Ruff` can be used to replace `Flake8` (plus a variety of plugins), `isort`, `pydocstyle`, `yesqa`, `eradicate`, `pyupgrade`, and `autoflake`, all while executing tens or hundreds of times faster than any individual tool. `Ruff` goes beyond the responsibilities of a traditional linter, instead functioning as an advanced code transformation tool capable of upgrading type annotations, rewriting class definitions, sorting imports, and more.
+A more modern alternative for `flake8` is [Ruff](https://docs.astral.sh/ruff/): `Ruff` can be used to replace `Flake8` (plus a variety of plugins), `isort`, `pydocstyle`, `yesqa`, `eradicate`, `pyupgrade`, and `autoflake`, all while executing tens or hundreds of times faster than any individual tool. Ruff supports over 700 lint rules and goes beyond the responsibilities of a traditional linter, instead functioning as an advanced code transformation tool capable of upgrading type annotations, rewriting class definitions, sorting imports, and more.
 
-# security
+# Security
 
 Automated security scanning tools are out there as well. Bugbear is not a security tool, but it allows you to fix common mistakes, such as passing a list as the default value for a parameter, and alerts you if you should not do that. Bandit is a security scanner focused on security, such as SQL injection and cross-site scripting exploits. Safety and Dependenbots scan your dependencies, to see if they are up to date or have any security issues.
-You improve what you measure, and the easiest thing to measure is your test coverage, with tools like Coverage and Diff Cover. The next thing that is easy to measure is the complexity of your code, with tools such as McCabe, Radon, Xenon, and Lizard. Lizard is particularly helpful as if it thinks the code is too complex, it most likely is. Cognitive Complexity, a Flake8 plugin, is a newer tool which takes into account how humans process code, including decision points and recursions.
+
+
+# You improve what you measure
+
+> “When a measure becomes a target, it ceases to be a good measure.” 
+> -- Goodhart's Law
+
+The easiest thing to measure is your test coverage, with tools like Coverage and Diff Cover. The next thing that is easy to measure is the complexity of your code, with tools such as McCabe, Radon, Xenon, and Lizard. Lizard is particularly helpful as if it thinks the code is too complex, it most likely is. Cognitive Complexity, a Flake8 plugin, is a newer tool which takes into account how humans process code, including decision points and recursions.
+
 
 # Typing
 
