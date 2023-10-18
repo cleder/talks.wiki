@@ -1,13 +1,15 @@
-
 # Contents:
+
 - what is hyper modern python?
 - why we would like our code base to be hyper modern.
-- how to get there, from our legacy code to a nice hyper modern code base.
+- how to get there - from our legacy code to a nice hyper modern code base.
 
-# What is hyper modern python modern python?
-The idea stems from an article series with the same title by Claudio Jolowicz and is an opinionated guideline about best practices and clean code in python in the 21st century.
+# What is hyper python modern python?
 
-The title is 'A tale of two kitchens', what do I mean by that?
+The idea stems from an [article series](https://cjolowicz.github.io/posts/hypermodern-python-01-setup/) with the same title by Claudio Jolowicz and is an opinionated guideline about best practices and clean code in python in the 21st century. It is a guide to modern Python tooling with a focus on simplicity and minimalism. It walks you through the creation of a complete and up-to-date Python project structure, with unit tests, static analysis, type-checking, documentation, and continuous integration and delivery.
+![Hypermodern](https://cjolowicz.github.io/images/hypermodern-python-01/opera_crop02.jpg)
+
+# 'A tale of two kitchens'
 
 Imagine two Kitchens Kitchen 1 is messy:
 ![A messy Kitchen, sink overflowing with unwashed dishes, dirty dishes with rests of food on the working surface next to the sink, dirty pots and pans partially blackened with dirt on the working surfaces and stove, scraps of food lying around.](https://raw.githubusercontent.com/cleder/ep2022/main/messy-kitchen.png)
@@ -36,6 +38,7 @@ If our code looks the same everywhere we need  less mental overhead to switch in
 A 'LEAN' principle is to eliminate waste sorry to reduce friction, this helps us with it.
 The Broken Window Theory suggests that when bad behavior is not corrected immediately, it shows people that there is no downside to breaking the rules, practices or standards. If there is no negative outcome, cutting corners becomes acceptable and in time quality always decreases.
 Most engineers have heard of the 'boy-scout rule': 'Always leave the code better than you found it.' it's much easier to leave the place in a better state than you found it if you found it in good condition in the first place.
+![xkcd Code Quality 2](https://imgs.xkcd.com/comics/code_quality_2.png)
 
 # How do we start to improve the quality of our code?
 
@@ -45,17 +48,16 @@ We start small we start simple and start now!
 I am not talking about the git pre-commit hook but the [pre-commit](https://pre-commit.com/) python package.
 
 You won't have much discussion about imports, this is a good point to start:
-- `isort` will sort the imports for you
-- `absolufy-imports` converts relative imports to absolute.
-- `removestar` replaces `import *` imports in Python files with explicit imports
-- `unimport` removes unused import statements.
-
+- [isort](https://pycqa.github.io/isort/) will sort the imports for you
+- [absolufy-imports](https://github.com/MarcoGorelli/absolufy-imports) converts relative imports to absolute ones.
+- [removestar](https://github.com/asmeurer/removestar) replaces `import *` in Python files with explicit imports.
+- [unimport](https://github.com/hakancelik96/unimport): removes unused imports.
 
 To get all your code into a consistent format the next step is to run a formatter.
-I recommend `black`, the well-known uncompromising code formatter, which is the most popular choice.
-Alternatives to `black` are `autoflake` and `yapf`, if you do not agree with `blacks` constraints.
+I recommend [black](https://github.com/python/black), the well-known uncompromising code formatter, which is the most popular choice.
+Alternatives to `black` are [autoflake](https://github.com/myint/autoflake), [prettier](https://github.com/prettier/prettier) and [yapf](https://github.com/google/yapf), if you do not agree with `blacks` constraints.
 
-`pyupgrade` and `flint` are examples of tools that modify your code base from earlier python versions into the newest python syntax, rewriting all string formats into f-strings and similar things.
+[pyupgrade](https://github.com/asottile/pyupgrade) and [flynt](https://github.com/ikamensh/flynt) are examples of tools that modify your code base from earlier python versions into the newest python syntax, rewriting all string formats into f-strings and similar things.
 
 Ultimately we want to test our code with `flake8` and plugins to enforce a more consistent code style and to encourage best practices.
 When you first introduce `flake8` or a new plug-in commonly you have a lot of violations that you can silence with a `#noqa` comment.
