@@ -42,7 +42,7 @@ A 'LEAN' principle is to eliminate waste sorry to reduce friction, this helps us
 The Broken Window Theory suggests that when bad behavior is not corrected immediately, it shows people that there is no downside to breaking the rules, practices or standards. If there is no negative outcome, cutting corners becomes acceptable and in time quality always decreases.
 Most engineers have heard of the 'boy-scout rule': 'Always leave the code better than you found it.' it's much easier to leave the place in a better state than you found it if you found it in good condition in the first place.
 
-![xkcd Code Quality 2](https://imgs.xkcd.com/comics/code_quality_2.png)
+[![xkcd Code Quality 2](https://imgs.xkcd.com/comics/code_quality_2.png)](https://xkcd.com/1695/)
 
 # How do we start to improve the quality of our code?
 
