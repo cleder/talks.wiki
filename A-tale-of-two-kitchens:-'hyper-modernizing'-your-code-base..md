@@ -81,6 +81,7 @@ Automated security scanning tools are out there as well. Bugbear is not a securi
 
 The easiest thing to measure is your test coverage, with tools like Coverage and Diff Cover. The next thing that is easy to measure is the complexity of your code, with tools such as McCabe, Radon, Xenon, and Lizard. Lizard is particularly helpful as if it thinks the code is too complex, it most likely is. Cognitive Complexity, a Flake8 plugin, is a newer tool which takes into account how humans process code, including decision points and recursions.
 
+[![hygrometer](https://imgs.xkcd.com/comics/hygrometer.png)](https://xkcd.com/2060/)
 
 # Typing
 
