@@ -1,35 +1,35 @@
-Thanks a lot for for coming.
-I'm Christian Ledermann, I work for Oomnitza, an enterprise technology management company and  today i will tell you a tale of two kitchens or how to go about hyper modernizing your code base.
 
-What  i'm going to talk about is:
+# Contents:
 - what is hyper modern python?
 - why we would like our code base to be hyper modern.
 - how to get there, from our legacy code to a nice hyper modern code base.
 
-What is hyper modern python modern python?
+# What is hyper modern python modern python?
 The idea stems from an article series with the same title by Claudio Jolowicz and is an opinionated guideline about best practices and clean code in python in the 21st century.
 
-The title of the talk is 'A tale of two kitchens', what do I mean by that?
+The title is 'A tale of two kitchens', what do I mean by that?
 
+Imagine two Kitchens Kitchen 1 is messy:
 ![A messy Kitchen, sink overflowing with unwashed dishes, dirty dishes with rests of food on the working surface next to the sink, dirty pots and pans partially blackened with dirt on the working surfaces and stove, scraps of food lying around.](https://raw.githubusercontent.com/cleder/ep2022/main/messy-kitchen.png)
 
+Kitchen 2 is clean and tidy:
 ![A tidy and clean jitchen, sparkling pots, utensils carefully stored away on hooks on the wall, cupboards with well organized utensils and spices, a pot boiling on the brushed stainless steel stove.
 ](https://raw.githubusercontent.com/cleder/ep2022/main/clean-kitchen.png)
 
-Which kitchen do you think is better in terms of security, health and safety, where would you deliver faster, deliver, higher quality out of.
-If you had to work in those kitchens where would you get a better job satisfaction and personal growth?
+Which kitchen do you think is better in terms of: 
+- security, 
+- health (including mental health) and safety, 
+- fast delivery,
+- high quality of outcomes,
+- job satisfaction,
+- personal growth?
 
-If you think it's kitchen one please raise one hand and if it's question two please raise two hands.
-I just wanted to see an entire auditorium doing a 'Mexican La Ola Wave' :-D
-In conclusion that  in a game of would you rather, kitchen one is the unanimous winner.
+In a game of would you rather, kitchen one is the unanimous winner.
 
 But in reality some of us work in a kitchen that looks more like this:
 ![A  blazing grease fire in a messy Kitchen with fire-damage, sink overflowing with unwashed dishes, dirty dishes with rests of food, mould growing on them, dirty, sooty, mouldy pots and pans on the working surfaces.](https://raw.githubusercontent.com/cleder/ep2022/main/burning-kitchen.png)
 
-
-
-
-Let's talk about why we  want to clean up our code base and make it hyper modern.
+# Why do we want to clean up our code base and make it hyper modern?
 
 Clean consistent code minimizes context switches.
 If our code looks the same everywhere we need  less mental overhead to switch in between different code styles.
@@ -37,13 +37,12 @@ A 'LEAN' principle is to eliminate waste sorry to reduce friction, this helps us
 The Broken Window Theory suggests that when bad behavior is not corrected immediately, it shows people that there is no downside to breaking the rules, practices or standards. If there is no negative outcome, cutting corners becomes acceptable and in time quality always decreases.
 Most engineers have heard of the 'boy-scout rule': 'Always leave the code better than you found it.' it's much easier to leave the place in a better state than you found it if you found it in good condition in the first place.
 
-how do we start to improve the quality of our code?
+# How do we start to improve the quality of our code?
 
-we start small we start simple and start now!
-where do we start?
+We start small we start simple and start now!
 
 'pre-commit' is nowadays pretty much our weapon of choice to execute code when you check in modifications.
-I am not talking about the git pre-commit hook but the 'pre-commit' python package.
+I am not talking about the git pre-commit hook but the [pre-commit](https://pre-commit.com/) python package.
 
 You won't have much discussion about imports, this is a good point to start:
 - `isort` will sort the imports for you
