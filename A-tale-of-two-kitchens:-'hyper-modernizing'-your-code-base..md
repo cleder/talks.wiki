@@ -36,17 +36,17 @@ But in reality some of us work in a kitchen that looks more like this:
 > The most important thing I have done as a programmer in recent years is to aggressively pursue static code analysis. Even more valuable than the hundreds of serious bugs I have prevented with it, is the change in mindset about the way I view software reliability and code quality.
 > -- <cite>[John Carmack](https://en.wikipedia.org/wiki/John_Carmack)</cite>
 
+[![xkcd Code Quality 2](https://imgs.xkcd.com/comics/code_quality_2.png)](https://xkcd.com/1695/)
+
 Clean consistent code minimizes context switches.
 If our code looks the same everywhere we need  less mental overhead to switch in between different code styles.
 A 'LEAN' principle is to eliminate waste sorry to reduce friction, this helps us with it.
 The Broken Window Theory suggests that when bad behavior is not corrected immediately, it shows people that there is no downside to breaking the rules, practices or standards. If there is no negative outcome, cutting corners becomes acceptable and in time quality always decreases.
 Most engineers have heard of the 'boy-scout rule': 'Always leave the code better than you found it.' it's much easier to leave the place in a better state than you found it if you found it in good condition in the first place.
 
-[![xkcd Code Quality 2](https://imgs.xkcd.com/comics/code_quality_2.png)](https://xkcd.com/1695/)
-
 # How do we start to improve the quality of our code?
 
-We start small we start simple and start now!
+![Never send a human to do a machines job](https://raw.githubusercontent.com/cleder/ep2022/main/never-send-a-human.jpeg)
 
 'pre-commit' is nowadays pretty much our weapon of choice to execute code when you check in modifications.
 I am not talking about the git pre-commit hook but the [pre-commit](https://pre-commit.com/) python package.
