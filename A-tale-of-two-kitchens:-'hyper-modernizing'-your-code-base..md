@@ -88,6 +88,8 @@ The easiest thing to measure is your test coverage, with tools like Coverage and
 We want our code to be hyper-modern, so using Mypy is a great way to ensure that our types are correct. However, it can be a big challenge to manually type-annotate legacy code. Luckily, there's MonkeyType, which observes the types flowing into and out of your functions and provides a rough draft of type annotations. Facebook's answer to Mypy, Pyre, has a command called `infer` which infers the types from code flow, as well as the types that are already present in the code. Similarly, Google's PyType has a slightly different command-line interface. We can also type-check at runtime with tools like Typeguard. However, these come with an overhead and you may mot want to use them in a production environment. Typeguard can be used for testing to ensure that the right types are being passed around when you run your tests.
 
 # Tests
+  
+![I have a very particular set of skills](https://raw.githubusercontent.com/cleder/ep2022/main/specific-skills.jpeg)
 
 Tests need a little love too when we are hyper modernizing our code.
 Writing unit tests still makes the code much more readable and precise, and `Pytestify` and `Unittest2Pytest` are both tools to convert old unit tests into Pytests.
