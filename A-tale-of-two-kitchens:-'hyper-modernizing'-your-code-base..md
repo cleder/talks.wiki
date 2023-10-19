@@ -51,6 +51,8 @@ Most engineers have heard of the 'boy-scout rule': 'Always leave the code better
 'pre-commit' is nowadays pretty much our weapon of choice to execute code when you check in modifications.
 I am not talking about the git pre-commit hook but the [pre-commit](https://pre-commit.com/) python package.
 
+[![Style matters](https://imgs.xkcd.com/comics/code_quality.png)](https://xkcd.com/1513/)
+
 You won't have much discussion about imports, this is a good point to start:
 - [isort](https://pycqa.github.io/isort/) will sort the imports for you
 - [absolufy-imports](https://github.com/MarcoGorelli/absolufy-imports) converts relative imports to absolute ones.
