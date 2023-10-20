@@ -12,11 +12,11 @@ The idea stems from an [article series](https://cjolowicz.github.io/posts/hyperm
 # 'A tale of two kitchens'
 
 Imagine two Kitchens Kitchen 1 is messy:
-![A messy Kitchen, sink overflowing with unwashed dishes, dirty dishes with rests of food on the working surface next to the sink, dirty pots and pans partially blackened with dirt on the working surfaces and stove, scraps of food lying around.](https://raw.githubusercontent.com/cleder/ep2022/main/messy-kitchen.png)
+![A messy Kitchen, sink overflowing with unwashed dishes, dirty dishes with rests of food on the working surface next to the sink, dirty pots and pans partially blackened with dirt on the working surfaces and stove, scraps of food lying around.](https://github.com/cleder/ep2022/blob/main/messy-kitchen.jpg?raw=true)
 
 Kitchen 2 is clean and tidy:
 ![A tidy and clean jitchen, sparkling pots, utensils carefully stored away on hooks on the wall, cupboards with well organized utensils and spices, a pot boiling on the brushed stainless steel stove.
-](https://raw.githubusercontent.com/cleder/ep2022/main/clean-kitchen.png)
+](https://github.com/cleder/ep2022/blob/main/clean-kitchen.jpg?raw=true)
 
 Which kitchen do you think is better in terms of: 
 - security, 
@@ -29,7 +29,7 @@ Which kitchen do you think is better in terms of:
 In a game of would you rather, kitchen one is the unanimous winner.
 
 But in reality some of us work in a kitchen that looks more like this:
-![A  blazing grease fire in a messy Kitchen with fire-damage, sink overflowing with unwashed dishes, dirty dishes with rests of food, mould growing on them, dirty, sooty, mouldy pots and pans on the working surfaces.](https://raw.githubusercontent.com/cleder/ep2022/main/burning-kitchen.png)
+![A  blazing grease fire in a messy Kitchen with fire-damage, sink overflowing with unwashed dishes, dirty dishes with rests of food, mould growing on them, dirty, sooty, mouldy pots and pans on the working surfaces.](https://github.com/cleder/ep2022/blob/main/burning-kitchen.jpg?raw=true)
 
 # Why do we want to clean up our code base and make it hyper modern?
 
@@ -53,7 +53,7 @@ Improvements over time are the result of incremental progress rather than a huge
 
 While you could enforce cleaner code manually with with documents like styleguides, it is much easier to outsource these tasks to automated tools.
 
-![Never send a human to do a machines job](https://raw.githubusercontent.com/cleder/ep2022/main/never-send-a-human.jpeg)
+![Never send a human to do a machines job](https://github.com/cleder/ep2022/blob/main/never-send-a-human.jpg?raw=true)
 
 To ensure that the code is always conformant to our standards and to give developers imediate feedback 'pre-commit' is nowadays pretty much our weapon of choice to enforce these rules when you check in modifications.
 I am not talking about the git pre-commit hook but the [pre-commit](https://pre-commit.com/) python package.
@@ -98,7 +98,7 @@ We want our code to be hyper-modern, so using Mypy is a great way to ensure that
 
 # Tests
   
-![I have a very particular set of skills](https://raw.githubusercontent.com/cleder/ep2022/main/specific-skills.jpeg)
+![I have a very particular set of skills](https://github.com/cleder/ep2022/blob/main/specific-skills.jpg?raw=true)
 
 Tests need a little love too when we are hyper modernizing our code.
 Writing unit tests still makes the code much more readable and precise, and `Pytestify` and `Unittest2Pytest` are both tools to convert old unit tests into Pytests.
