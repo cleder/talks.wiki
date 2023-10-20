@@ -44,11 +44,19 @@ A 'LEAN' principle is to eliminate waste sorry to reduce friction, this helps us
 The Broken Window Theory suggests that when bad behavior is not corrected immediately, it shows people that there is no downside to breaking the rules, practices or standards. If there is no negative outcome, cutting corners becomes acceptable and in time quality always decreases.
 Most engineers have heard of the 'boy-scout rule': 'Always leave the code better than you found it.' it's much easier to leave the place in a better state than you found it if you found it in good condition in the first place.
 
+Improvements in productivity over time are the result of incremental progress rather than a huge leaps forward.
+
+> The first step toward the management of disease was replacement of demon theories and humours theories by the germ theory. That very step, the beginning of hope, in itself dashed all hopes of magical solutions. It told workers that progress would be made stepwise, at great effort, and that a persistent, unremitting care would have to be paid to a discipline of cleanliness. So it is with software engineering today.
+> -- <cite>Frederick P. Brooks Jr. [No Silver Bullet](https://www.cs.unc.edu/techreports/86-020.pdf)</cite>
+
+
 # How do we start to improve the quality of our code?
+
+While you could enforce cleaner code manually with with documents like styleguides, it is much easier to outsource these tasks to automated tools.
 
 ![Never send a human to do a machines job](https://raw.githubusercontent.com/cleder/ep2022/main/never-send-a-human.jpeg)
 
-'pre-commit' is nowadays pretty much our weapon of choice to execute code when you check in modifications.
+To ensure that the code is always conformant to our standards and to give developers imediate feedback 'pre-commit' is nowadays pretty much our weapon of choice to enforce these rules when you check in modifications.
 I am not talking about the git pre-commit hook but the [pre-commit](https://pre-commit.com/) python package.
 
 [![Style matters](https://imgs.xkcd.com/comics/code_quality.png)](https://xkcd.com/1513/)
