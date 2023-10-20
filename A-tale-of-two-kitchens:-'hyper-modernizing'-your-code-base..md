@@ -55,8 +55,7 @@ While you could enforce cleaner code manually with with documents like styleguid
 
 ![Never send a human to do a machines job](https://github.com/cleder/ep2022/blob/main/never-send-a-human.jpg?raw=true)
 
-To ensure that the code is always conformant to our standards and to give developers imediate feedback 'pre-commit' is nowadays pretty much our weapon of choice to enforce these rules when you check in modifications.
-I am not talking about the git pre-commit hook but the [pre-commit](https://pre-commit.com/) python package.
+To ensure that the code is always conformant to your standards and to give developers imediate feedback run the tools on every push in your CI system, run linters in deamon mode with a file watcher, make use of the IDE integration many of the tools provide or use [pre-commit](https://pre-commit.com/) to enforce these rules when you check in modifications.
 
 [![Style matters](https://imgs.xkcd.com/comics/code_quality.png)](https://xkcd.com/1513/)
 
