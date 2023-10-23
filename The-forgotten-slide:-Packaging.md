@@ -9,4 +9,4 @@ There are a number of tools to convert legacy package information into this form
  - [validate-pyproject](https://github.com/abravalheri/validate-pyproject#validate-pyproject) for automated checks on `pyproject.toml` powered by JSON Schema definitions
  - [pyproject-fmt](https://github.com/tox-dev/pyproject-fmt#pyproject-fmt) to apply a consistent format to `pyproject.toml` files.
  - [pyprojectsort](https://github.com/kieran-ryan/pyprojectsort#pyprojectsort) enforces consistent formatting of pyproject.toml files, reducing merge request conflicts and saving time otherwise spent on manual formatting.   
- - [pyroma](https://github.com/regebro/pyroma)
+ - [pyroma](https://github.com/regebro/pyroma) Rate your Python packages package friendliness.
