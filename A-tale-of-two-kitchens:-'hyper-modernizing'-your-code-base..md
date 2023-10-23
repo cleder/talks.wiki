@@ -56,7 +56,14 @@ While you could enforce cleaner code manually with with documents like styleguid
 
 ![Never send a human to do a machines job](https://github.com/cleder/ep2022/blob/main/never-send-a-human.jpg?raw=true)
 
-To ensure that the code is always conformant to your standards and to give developers imediate feedback run the tools on every push in your CI system, run linters in deamon mode with a file watcher, make use of the IDE integration many of the tools provide or use [pre-commit](https://pre-commit.com/) to enforce these rules when you check in modifications.
+To hypermodernize your code, it's essential to maintain high coding standards and ensure that your codebase adheres to those standards consistently. There are several strategies for achieving this:
+
+- A CI system that automatically checks your code whenever you push changes to a code repository (like GitHub). By running tools that check your code against coding standards during every push, you get immediate feedback. If your code doesn't meet the standards, the CI will alert you.
+- Linters are tools that scan your code for style and quality issues. Running them in "daemon mode" with a file watcher means that they constantly keep an eye on your code. As you write or modify code in your development environment, the linters provide real-time feedback about any deviations from your coding standards.
+- Many Integrated Development Environments (IDEs) come with built-in support for various coding standards and linters. This means that, as you write code, the IDE can highlight issues and suggest improvements in real-time.
+- Pre-commit Hooks: [Pre-commit](https://pre-commit.com/) is a tool that can be set up to enforce coding rules and standards before you commit your changes to your code repository. This ensures that you can't even check in (commit) code that doesn't meet your standards. This allows a code reviewer to focus on the architecture of a change while not wasting time with trivial style nitpicks.
+
+These strategies help you keep your code in good shape. They ensure that your code is always checked for quality and style, whether you're writing it, pushing it to the code repository, or committing changes. This way, you catch and fix issues early, making your codebase more modern and maintainable.
 
 [![Style matters](https://imgs.xkcd.com/comics/code_quality.png)](https://xkcd.com/1513/)
 
