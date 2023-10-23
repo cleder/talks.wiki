@@ -7,6 +7,8 @@ There are a number of tools to convert legacy package information into this form
  - [ini2toml](https://github.com/abravalheri/ini2toml#ini2toml) which automatically translates [.ini/.cfg](https://docs.python.org/3/library/configparser.html#supported-ini-file-structure) files into [TOML](https://toml.io/)
  - [req2toml](https://github.com/benbenbang/req2toml) converts `requirements.txt` to pyproject.toml
  - [validate-pyproject](https://github.com/abravalheri/validate-pyproject#validate-pyproject) for automated checks on `pyproject.toml` powered by JSON Schema definitions
- - [pyproject-fmt](https://github.com/tox-dev/pyproject-fmt#pyproject-fmt) to apply a consistent format to `pyproject.toml` files.
  - [pyprojectsort](https://github.com/kieran-ryan/pyprojectsort#pyprojectsort) enforces consistent formatting of pyproject.toml files, reducing merge request conflicts and saving time otherwise spent on manual formatting.   
  - [pyroma](https://github.com/regebro/pyroma) Rate your Python packages package friendliness.
+
+
+- [pyproject-fmt](https://github.com/tox-dev/pyproject-fmt#pyproject-fmt) to apply a consistent format to `pyproject.toml` files. XXX
