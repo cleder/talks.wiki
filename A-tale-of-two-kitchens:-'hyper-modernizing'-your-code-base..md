@@ -43,7 +43,7 @@ Clean consistent code minimizes context switches.
 If our code looks the same everywhere we need  less mental overhead to switch in between different code styles.
 A '[LEAN](https://en.wikipedia.org/wiki/Lean_software_development)' principle is to eliminate waste to reduce friction, this helps us with it.
 The [Broken Window Theory](https://en.wikipedia.org/wiki/Broken_windows_theory) suggests that when bad behavior is not corrected immediately, it shows people that there is no downside to breaking the rules, practices or standards. If there is no negative outcome, cutting corners becomes acceptable and in time quality always decreases.
-Most engineers have heard of the 'boy-scout rule': 'Always leave the code better than you found it.' it's much easier to leave the place in a better state than you found it, if you found it in good condition in the first place.
+Most engineers have heard of the [Boy Scout Rule](https://www.oreilly.com/library/view/97-things-every/9780596809515/ch08.html): 'Always leave the code better than you found it'. It's much easier to leave the place in a better state than you found it, if you found it in good condition in the first place.
 
 ## How do we start to improve the quality of our code?
 
