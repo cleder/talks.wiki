@@ -53,3 +53,17 @@ Example here.
 
 It is Unix-ish, it just prints the modified file to `StdOut` so you can redirect or pipe the output.
 [unix-python.jpg]
+
+It follows best practises if fully tested and type checked as a hypermodern package should be.
+![hyper modern kitchen](https://github.com/cleder/talks/blob/main/hypermodern-kitchen.jpg?raw=true)
+
+You don't have to work in an unsafe environment when you contribute to this project.
+![burning kitchen](https://github.com/cleder/talks/blob/main/burning-kitchen.jpg?raw=true)
+
+It is still in its infancy, but you can install it from PyPi
+[baby-dino.jpg]
+
+That is it,
+Give your representations some love.
+❤️`.__repr__(self) -> str:`
+[love-repr-python.jpg]
