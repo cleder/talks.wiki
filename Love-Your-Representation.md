@@ -98,20 +98,62 @@ But that can be overridden (this is copied from: "3.12.0 Documentation » The Py
 OtherStyle.ALTERNATE
 ```
 
-Do it right
+Another example is [fastkml](https://github.com/cleder/fastkml)
 
-- fastkml
+```
+>>> from fastkml.gx import Track
+>>> doc = """
+...     <gx:Track xmlns:gx="http://www.google.com/kml/ext/2.2"
+...         xmlns:kml="http://www.opengis.net/kml/2.2">
+...         <kml:when>2010-05-28T02:02:09Z</kml:when>
+...         <kml:when>2010-05-28T02:02:56Z</kml:when>
+...         <kml:when />
+...         <gx:angles>45.54 66.23 77.0</gx:angles>
+...         <gx:angles />
+...         <gx:angles>75.54 86.23 17.0</gx:angles>
+...         <gx:coord>-122.20 37.37 156.00</gx:coord>
+...         <gx:coord>-122.20 37.37 152.00</gx:coord>
+...         <gx:coord>-122.20 37.37 147.00</gx:coord>
+...     </gx:Track>
+... """
+>>> track = Track.from_string(doc, ns="")
+>>> track
+Track(
+    ns="",
+    id="",
+    target_id="",
+    extrude=None,
+    tessellate=None,
+    altitude_mode=None,
+    track_items=[
+        TrackItem(
+            when=datetime.datetime(2010, 5, 28, 2, 2, 9, tzinfo=tzutc()),
+            coord=Point(-122.2, 37.37, 156.0),
+            angle=Angle(heading=45.54, tilt=66.23, roll=77.0),
+        ),
+        TrackItem(
+            when=datetime.datetime(2010, 5, 28, 2, 2, 56, tzinfo=tzutc()),
+            coord=Point(-122.2, 37.37, 152.0),
+            angle=None,
+        ),
+        TrackItem(
+            when=None,
+            coord=Point(-122.2, 37.37, 147.0),
+            angle=Angle(heading=75.54, tilt=86.23, roll=17.0),
+        ),
+    ],
+)
+```
 
-In short, provide a `__repr__` that mirrors the initializer.
-
+This could be the end. Just add a `__repr__` that mirrors the `__init_` signature of the class.
 [end-pyhon.jpg]
 
-And that could be the end.
+
 
 That looks like a lot of ungrateful, repetitive manual labour.
 [manual-labour.jpg]
 
-but being a pythonista - I’m too lazy to spend 8 hours mindlessly performing a function, but not too lazy to spend 16 hours automating it.
+Being a pythonista - I’m too lazy to spend 8 hours mindlessly performing a function, but not too lazy to spend 16 hours automating it.
 [scriting-pyhon.jpg]
 
 ## crepr
@@ -122,7 +164,7 @@ A Python script that takes a module name as a command-line argument, imports the
 
 Example here.
 
-It is Unix-ish, it just prints the modified file to `StdOut` so you can redirect or pipe the output.
+It is Unix-ish, does just one thing: it prints the modified file to `StdOut` so you can redirect or pipe the output.
 [unix-python.jpg]
 
 
@@ -132,7 +174,7 @@ It follows best practises if fully tested and type checked as a hypermodern pack
 You don't have to work in an unsafe environment when you contribute to this project.
 ![burning kitchen](https://github.com/cleder/talks/blob/main/burning-kitchen.jpg?raw=true)
 
-It is still in its infancy, but you can install it from PyPi
+It is still in its infancy, but you can install it from PyPi.
 [baby-dino.jpg]
 
 That is it,
