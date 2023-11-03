@@ -1,11 +1,11 @@
-[paranassus]
+![A dinosaur in the vaults of paranassus](https://github.com/cleder/talks/blob/main/crepr/paranassus-dinosaur.jpg?raw=true)
 
 Embrace the power of `__repr__`
 [python-representation.jpg]
 
 There are two ways out that Python provides us with, out of the box, to convert an object into a string: `__str__` and `__repr__`.
 `__str__` gets all the love, `__repr__` is a bit more obscure.
-[love-string.jpg]
+![Python loves string](https://github.com/cleder/talks/blob/main/crepr/love-string.jpg?raw=true)
 
 What is the difference anyway?
 
@@ -15,10 +15,10 @@ What is the difference anyway?
 Think of a Python object as a toy. When we want to describe this toy to someone, we can use two ways:
 
 `__str__` is like giving a friendly and simple description of the toy. It's what we tell our friends when we want them to know what the toy looks like or what it does. It's like saying, "This toy is colourful and fun to play with!"
-[toy-python.jpg]
+![Python toy](https://github.com/cleder/talks/blob/main/crepr/toy-python.jpg?raw=true)
 
 `__repr__` is like giving a very detailed and technical description of the toy. It's what we tell someone who needs to know all the nitty-gritty details about the toy. A look under the hood.
-[tech-python.jpg]
+![Tech Python](https://github.com/cleder/talks/blob/main/crepr/tech-python.jpg?raw=true)
 
 Out of the box, python provides an unambiguous representation.
 
@@ -61,7 +61,7 @@ Data classes provide a nice implementation.
 InventoryItem(name='python', unit_price=897, quantity_on_hand=0)
 ```
 
-[weird-python.jpg]
+![Weird python](https://github.com/cleder/talks/blob/main/crepr/weird-python.jpg?raw=true)
 
 In the Python Standard Library, we also find some weird examples
 ```
@@ -146,26 +146,60 @@ Track(
 ```
 
 This could be the end. Just add a `__repr__` that mirrors the `__init_` signature of the class.
-[end-pyhon.jpg]
+![The End?](https://github.com/cleder/talks/blob/main/crepr/end-python.jpg?raw=true)
 
 
 
 That looks like a lot of ungrateful, repetitive manual labour.
-[manual-labour.jpg]
+![Manual labour](https://github.com/cleder/talks/blob/main/crepr/manual-labour.jpg?raw=true)
 
 Being a pythonista - I’m too lazy to spend 8 hours mindlessly performing a function, but not too lazy to spend 16 hours automating it.
-[scriting-pyhon.jpg]
+![A Python coding](https://github.com/cleder/talks/blob/main/crepr/scriting-pyhon.jpg?raw=true)
 
 ## crepr
 
-It is pronounced like crêpe, the French pancake. [crepe.jpg]
+It is pronounced like crêpe, the French pancake. 
+![crepe](https://github.com/cleder/talks/blob/main/crepr/crepe.jpg?raw=true)
 
 A Python script that takes a module name as a command-line argument, imports the specified module, and then prints a `__repr__` method for each class defined in the module. It uses the definition found in the `__init__` method of the class.
 
-Example here.
+`crepr kw_only`
+
+For a class definition like
+```
+"""Test class for kw only arguments."""
+class KwOnly:
+    """The happy path class."""
+
+    def __init__(self, name: str, *, age: int) -> None:
+        """Initialize the class."""
+        self.name = name  # pragma: no cover
+        self.age = age  # pragma: no cover
+
+```
+
+The output is
+```
+"""Test class for kw only arguments."""
+class KwOnly:
+    """The happy path class."""
+
+    def __init__(self, name: str, *, age: int) -> None:
+        """Initialize the class."""
+        self.name = name  # pragma: no cover
+        self.age = age  # pragma: no cover
+
+    # crepr generated __repr__ for class: KwOnly
+    def __repr__(self) -> str:
+        """(C)representation of the object"""
+        return (f'{self.__class__.__name__}('
+            f'name={self.name!r}, '
+            f'age={self.age!r}, '
+        ')')
+```
 
 It is Unix-ish, does just one thing: it prints the modified file to `StdOut` so you can redirect or pipe the output.
-[unix-python.jpg]
+![Unix python](https://github.com/cleder/talks/blob/main/crepr/unix-python.jpg?raw=true)
 
 
 The code is tidy and clean, follows best practises, is fully tested and type checked as a hypermodern package should be.
@@ -175,9 +209,9 @@ You don't have to work in an unsafe environment when you contribute to this proj
 ![burning kitchen](https://github.com/cleder/talks/blob/main/burning-kitchen.jpg?raw=true)
 
 It is still in its infancy, but you can install it from PyPi.
-[baby-dino.jpg]
+[baby-dino.jpg]![Baby python](https://github.com/cleder/talks/blob/main/crepr/baby-dino.jpg?raw=true)
 
 That is it,
 Give your representations some love.
 ❤️`.__repr__(self) -> str:`
-[love-repr-python.jpg]
+![Love your repr](https://github.com/cleder/talks/blob/main/crepr/love-repr-python.jpg?raw=true)
