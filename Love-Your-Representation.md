@@ -1,7 +1,7 @@
 ![A dinosaur in the vaults of paranassus](https://github.com/cleder/talks/blob/main/crepr/paranassus-dinosaur.jpg?raw=true)
 
 Embrace the power of `__repr__`
-[python-representation.jpg]
+![Python Representation](https://github.com/cleder/talks/blob/main/crepr/python-representation.jpg?raw=true)
 
 There are two ways out that Python provides us with, out of the box, to convert an object into a string: `__str__` and `__repr__`.
 `__str__` gets all the love, `__repr__` is a bit more obscure.
