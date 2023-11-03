@@ -156,7 +156,7 @@ That looks like a lot of ungrateful, repetitive manual labour.
 Being a pythonista - I’m too lazy to spend 8 hours mindlessly performing a function, but not too lazy to spend 16 hours automating it.
 ![A Python coding](https://github.com/cleder/talks/blob/main/crepr/scriting-pyhon.jpg?raw=true)
 
-## crepr
+## [crepr](https://github.com/cleder/crepr)
 
 It is pronounced like crêpe, the French pancake. 
 ![crepe](https://github.com/cleder/talks/blob/main/crepr/crepe.jpg?raw=true)
