@@ -209,7 +209,7 @@ You don't have to work in an unsafe environment when you contribute to this proj
 ![burning kitchen](https://github.com/cleder/talks/blob/main/burning-kitchen.jpg?raw=true)
 
 It is still in its infancy, but you can install it from PyPi.
-[baby-dino.jpg]![Baby python](https://github.com/cleder/talks/blob/main/crepr/baby-dino.jpg?raw=true)
+![Baby python](https://github.com/cleder/talks/blob/main/crepr/baby-dino.jpg?raw=true)
 
 That is it,
 Give your representations some love.
