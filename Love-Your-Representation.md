@@ -10,7 +10,7 @@ There are two ways out that Python provides us with, out of the box, to convert 
 What is the difference anyway?
 
 * `__str__` is meant to define the "informal" or user-friendly string representation of an object. It's used when you want to provide a human-readable description of the object.
-* __repr__ is meant for the "formal" or unambiguous string representation of an object. It's used for debugging, development, and to represent the object in a way that could be used to recreate the same object.
+* `__repr__` is meant for the "formal" or unambiguous string representation of an object. It's used for debugging, development, and to represent the object in a way that could be used to recreate the same object.
 
 Think of a Python object as a toy. When we want to describe this toy to someone, we can use two ways:
 
