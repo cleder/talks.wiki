@@ -54,6 +54,7 @@ Example here.
 It is Unix-ish, it just prints the modified file to `StdOut` so you can redirect or pipe the output.
 [unix-python.jpg]
 
+
 It follows best practises if fully tested and type checked as a hypermodern package should be.
 ![hyper modern kitchen](https://github.com/cleder/talks/blob/main/hypermodern-kitchen.jpg?raw=true)
 
