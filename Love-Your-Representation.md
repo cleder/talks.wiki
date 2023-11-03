@@ -22,5 +22,34 @@ Think of a Python object as a toy. When we want to describe this toy to someone,
 
 Usage in the std library
 
+- datetime
+- dataclasses
+- fastkml
+
 Weird examples
 [weird-python.jpg]
+
+- Enums
+- object
+
+Do it right
+
+- fastkml
+
+In short provide a `__repr__` that mirrors you initializer.
+
+[end-pyhon.jpg]
+
+And that could be the end, but being a pythonista - I’m too lazy to spend 8 hours mindlessly performing a function, but not too lazy to spend 16 hours automating it.
+[scriting-pyhon.jpg]
+
+Enter crepr
+
+It is pronounced like crêpe, the French pancake. [inmage?]
+
+A Python script that takes a module name as a command-line argument, imports the specified module, and then prints a `__repr__` method for each class defined in the module. It uses the definition found in the `__init__` method of the class.
+
+Example here.
+
+It is Unix-ish, it just prints the modified file to `StdOut` so you can redirect or pipe the output.
+[unix-python.jpg]
