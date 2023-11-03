@@ -168,7 +168,7 @@ It is Unix-ish, does just one thing: it prints the modified file to `StdOut` so 
 [unix-python.jpg]
 
 
-It follows best practises if fully tested and type checked as a hypermodern package should be.
+The code is tidy and clean, follows best practises, is fully tested and type checked as a hypermodern package should be.
 ![hyper modern kitchen](https://github.com/cleder/talks/blob/main/hypermodern-kitchen.jpg?raw=true)
 
 You don't have to work in an unsafe environment when you contribute to this project.
