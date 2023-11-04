@@ -145,6 +145,37 @@ Track(
 )
 ```
 
+This is implemented as 
+```
+class Track(_Geometry):
+    """A track describes how an object moves through the world over a given time period."""
+    def __init__(
+        self,
+        *,
+        ns: Optional[str] = None,
+        id: Optional[str] = None,
+        target_id: Optional[str] = None,
+        extrude: Optional[bool] = False,
+        tessellate: Optional[bool] = False,
+        altitude_mode: Optional[AltitudeMode] = None,
+        geometry: Optional[geo.LineString] = None,
+        track_items: Optional[Sequence[TrackItem]] = None,
+    ) -> None:
+         ...
+    def __repr__(self) -> str:
+        return (
+            f"{self.__class__.__name__}("
+            f"ns={self.ns!r}, "
+            f"id={self.id!r}, "
+            f"target_id={self.target_id!r}, "
+            f"extrude={self.extrude!r}, "
+            f"tessellate={self.tessellate!r}, "
+            f"altitude_mode={self.altitude_mode}, "
+            f"track_items={self.track_items!r}"
+            ")"
+        )
+```
+
 This could be the end. Just add a `__repr__` that mirrors the `__init_` signature of the class.
 ![The End?](https://github.com/cleder/talks/blob/main/crepr/end-python.jpg?raw=true)
 
@@ -165,49 +196,39 @@ A Python script that takes a module name as a command-line argument, imports the
 
 ```
 ❯ crepr --help
-Usage: crepr [OPTIONS] MODULE_NAME
+Usage: crepr [OPTIONS] FILE_NAME
 
-  Create a __repr__ method for each class in a specified module.
+  Create a __repr__ method for each class in the specified file.
 
 Arguments:
-  MODULE_NAME  [required]
+  FILE_NAME  [required]
 
 Options:
-  --install-completion [bash|zsh|fish|powershell|pwsh]
-                                  Install completion for the specified shell.
-  --show-completion [bash|zsh|fish|powershell|pwsh]
-                                  Show completion for the specified shell, to
-                                  copy it or customize the installation.
   --help                          Show this message and exit.
 ```
 
 For a class definition like
 ```
-"""Test class for kw only arguments."""
 class KwOnly:
-    """The happy path class."""
 
     def __init__(self, name: str, *, age: int) -> None:
         """Initialize the class."""
-        self.name = name  # pragma: no cover
-        self.age = age  # pragma: no cover
-
+        self.name = name 
+        self.age = age  
 ```
 
 The output is
 ```
-"""Test class for kw only arguments."""
 class KwOnly:
     """The happy path class."""
 
     def __init__(self, name: str, *, age: int) -> None:
         """Initialize the class."""
-        self.name = name  # pragma: no cover
-        self.age = age  # pragma: no cover
-
-    # crepr generated __repr__ for class: KwOnly
+        self.name = name 
+        self.age = age 
+ 
     def __repr__(self) -> str:
-        """(C)representation of the object"""
+        """Return the string (c)representation of KwOnly"""
         return (f'{self.__class__.__name__}('
             f'name={self.name!r}, '
             f'age={self.age!r}, '
@@ -215,19 +236,25 @@ class KwOnly:
 ```
 
 It is Unix-ish, does just one thing: it prints the modified file to `StdOut` so you can redirect or pipe the output.
+
 ![Unix python](https://github.com/cleder/talks/blob/main/crepr/unix-python.jpg?raw=true)
 
 
 The code is tidy and clean, follows best practises, is fully tested and type checked as a hypermodern package should be.
+
 ![hyper modern kitchen](https://github.com/cleder/talks/blob/main/hypermodern-kitchen.jpg?raw=true)
 
 You don't have to work in an unsafe environment when you contribute to this project.
+
 ![burning kitchen](https://github.com/cleder/talks/blob/main/burning-kitchen.jpg?raw=true)
 
-It is still in its infancy, but you can install it from PyPi.
+It is still in its infancy, but you can install it from [PyPI](https://pypi.org/project/crepr/).
+
 ![Baby python](https://github.com/cleder/talks/blob/main/crepr/baby-dino.jpg?raw=true)
 
 That is it,
 Give your representations some love.
+
 ❤️`.__repr__(self) -> str:`
+
 ![Love your repr](https://github.com/cleder/talks/blob/main/crepr/love-repr-python.jpg?raw=true)
