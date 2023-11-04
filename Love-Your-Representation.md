@@ -102,7 +102,9 @@ But that can be overridden (this is copied from: "3.12.0 Documentation » The Py
 OtherStyle.ALTERNATE
 ```
 
-Another example is [fastkml](https://github.com/cleder/fastkml)
+![Polished python](https://github.com/cleder/talks/blob/main/crepr/polished-python.jpg?raw=true)
+
+A more polished example is [fastkml](https://github.com/cleder/fastkml)
 
 ```
 >>> from fastkml.gx import Track
