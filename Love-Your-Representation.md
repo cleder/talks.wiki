@@ -1,10 +1,12 @@
 ![A dinosaur in the vaults of paranassus](https://github.com/cleder/talks/blob/main/crepr/paranassus-dinosaur.jpg?raw=true)
 
 Embrace the power of `__repr__`
+
 ![Python Representation](https://github.com/cleder/talks/blob/main/crepr/python-representation.jpg?raw=true)
 
 There are two ways out that Python provides us with, out of the box, to convert an object into a string: `__str__` and `__repr__`.
 `__str__` gets all the love, `__repr__` is a bit more obscure.
+
 ![Python loves string](https://github.com/cleder/talks/blob/main/crepr/love-string.jpg?raw=true)
 
 What is the difference anyway?
@@ -15,9 +17,11 @@ What is the difference anyway?
 Think of a Python object as a toy. When we want to describe this toy to someone, we can use two ways:
 
 `__str__` is like giving a friendly and simple description of the toy. It's what we tell our friends when we want them to know what the toy looks like or what it does. It's like saying, "This toy is colourful and fun to play with!"
+
 ![Python toy](https://github.com/cleder/talks/blob/main/crepr/toy-python.jpg?raw=true)
 
 `__repr__` is like giving a very detailed and technical description of the toy. It's what we tell someone who needs to know all the nitty-gritty details about the toy. A look under the hood.
+
 ![Tech Python](https://github.com/cleder/talks/blob/main/crepr/tech-python.jpg?raw=true)
 
 Out of the box, python provides an unambiguous representation.
@@ -177,14 +181,17 @@ class Track(_Geometry):
 ```
 
 This could be the end. Just add a `__repr__` that mirrors the `__init_` signature of the class.
+
 ![The End?](https://github.com/cleder/talks/blob/main/crepr/end-python.jpg?raw=true)
 
 
 
 That looks like a lot of ungrateful, repetitive manual labour.
+
 ![Manual labour](https://github.com/cleder/talks/blob/main/crepr/manual-labour.jpg?raw=true)
 
 Being a pythonista - I’m too lazy to spend 8 hours mindlessly performing a function, but not too lazy to spend 16 hours automating it.
+
 ![A Python coding](https://github.com/cleder/talks/blob/main/crepr/scriting-pyhon.jpg?raw=true)
 
 ## [crepr](https://github.com/cleder/crepr)
