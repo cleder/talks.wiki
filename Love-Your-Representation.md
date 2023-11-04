@@ -162,7 +162,6 @@ class Track(_Geometry):
         extrude: Optional[bool] = False,
         tessellate: Optional[bool] = False,
         altitude_mode: Optional[AltitudeMode] = None,
-        geometry: Optional[geo.LineString] = None,
         track_items: Optional[Sequence[TrackItem]] = None,
     ) -> None:
          ...
@@ -180,11 +179,11 @@ class Track(_Geometry):
         )
 ```
 
-This could be the end. Just add a `__repr__` that mirrors the `__init_` signature of the class.
+The pattern is simple, construct a string out of the objects attributes for each parameter in the `__init__` method.
+
+This could be the end. Just add a `__repr__` that mirrors the `__init_` signature of the class. There is nothing much to it, easily done and it will save you time and effort in the future when you have to debug your code or figure out what caused a bug from the log files.
 
 ![The End?](https://github.com/cleder/talks/blob/main/crepr/end-python.jpg?raw=true)
-
-
 
 That looks like a lot of ungrateful, repetitive manual labour.
 
@@ -247,7 +246,7 @@ It is Unix-ish, does just one thing: it prints the modified file to `StdOut` so 
 ![Unix python](https://github.com/cleder/talks/blob/main/crepr/unix-python.jpg?raw=true)
 
 
-The code is tidy and clean, follows best practises, is fully tested and type checked as a hypermodern package should be.
+The code is tidy and clean, follows best practises, is fully tested and type checked as a [hypermodern](https://cjolowicz.github.io/posts/hypermodern-python-01-setup/) package should be.
 
 ![hyper modern kitchen](https://github.com/cleder/talks/blob/main/hypermodern-kitchen.jpg?raw=true)
 
