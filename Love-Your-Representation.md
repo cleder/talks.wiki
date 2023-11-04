@@ -189,7 +189,7 @@ Implementing this pattern to your existing code looks like a lot of ungrateful, 
 
 ![Manual labour](https://github.com/cleder/talks/blob/main/crepr/manual-labour.jpg?raw=true)
 
-> Being a developen, I’m too lazy to spend 8 hours mindlessly performing a function, but not too lazy to spend 16 hours automating it.
+> Being a developer, I’m too lazy to spend 8 hours mindlessly performing a function, but not too lazy to spend 16 hours automating it.
 > <cite>Timothy Crosley</cite>
 
 ![A Python coding](https://github.com/cleder/talks/blob/main/crepr/scriting-pyhon.jpg?raw=true)
@@ -197,6 +197,7 @@ Implementing this pattern to your existing code looks like a lot of ungrateful, 
 ## [crepr](https://github.com/cleder/crepr)
 
 It is pronounced like Americans and Australians pronounce crêpe, the French pancake. 
+
 ![crepe](https://github.com/cleder/talks/blob/main/crepr/crepe.jpg?raw=true)
 
 A Python script that takes a file name as a command-line argument, imports the specified module, and then prints a `__repr__` method for each class defined in the module. It creates the `__repr__` by inspecting the keyword arguments of the `__init__` method of the class.
