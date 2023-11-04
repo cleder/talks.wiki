@@ -246,7 +246,7 @@ It is Unix-ish, does just one thing: it prints the modified file to `StdOut` so 
 ![Unix python](https://github.com/cleder/talks/blob/main/crepr/unix-python.jpg?raw=true)
 
 
-The code is tidy and clean, follows best practises, is fully tested and type checked as a [hypermodern](https://cjolowicz.github.io/posts/hypermodern-python-01-setup/) package should be.
+The code is tidy and clean, follows best practises, is fully tested and type checked as a [hypermodern](https://youtu.be/uwmQgCrCh2s?si=usohCOVmJK0Z4jPx) package should be.
 
 ![hyper modern kitchen](https://github.com/cleder/talks/blob/main/hypermodern-kitchen.jpg?raw=true)
 
