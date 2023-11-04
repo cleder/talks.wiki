@@ -185,20 +185,21 @@ This could be the end. Just add a `__repr__` that mirrors the `__init_` signatur
 
 ![The End?](https://github.com/cleder/talks/blob/main/crepr/end-python.jpg?raw=true)
 
-That looks like a lot of ungrateful, repetitive manual labour.
+Implementing this pattern to your existing code looks like a lot of ungrateful, repetitive manual labour. It is a major chore when your project has dozens of classes, let alone hundreds or thousands. 
 
 ![Manual labour](https://github.com/cleder/talks/blob/main/crepr/manual-labour.jpg?raw=true)
 
-Being a pythonista - I’m too lazy to spend 8 hours mindlessly performing a function, but not too lazy to spend 16 hours automating it.
+> Being a developen, I’m too lazy to spend 8 hours mindlessly performing a function, but not too lazy to spend 16 hours automating it.
+> <cite>Timothy Crosley</cite>
 
 ![A Python coding](https://github.com/cleder/talks/blob/main/crepr/scriting-pyhon.jpg?raw=true)
 
 ## [crepr](https://github.com/cleder/crepr)
 
-It is pronounced like crêpe, the French pancake. 
+It is pronounced like Americans and Australians pronounce crêpe, the French pancake. 
 ![crepe](https://github.com/cleder/talks/blob/main/crepr/crepe.jpg?raw=true)
 
-A Python script that takes a module name as a command-line argument, imports the specified module, and then prints a `__repr__` method for each class defined in the module. It uses the definition found in the `__init__` method of the class.
+A Python script that takes a file name as a command-line argument, imports the specified module, and then prints a `__repr__` method for each class defined in the module. It creates the `__repr__` by inspecting the keyword arguments of the `__init__` method of the class.
 
 ```
 ❯ crepr --help
