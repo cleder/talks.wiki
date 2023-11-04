@@ -185,12 +185,12 @@ This could be the end. Just add a `__repr__` that mirrors the `__init_` signatur
 
 ![The End?](https://github.com/cleder/talks/blob/main/crepr/end-python.jpg?raw=true)
 
-Implementing this pattern to your existing code looks like a lot of ungrateful, repetitive manual labour. It is a major chore when your project has dozens of classes, let alone hundreds or thousands. 
+Implementing this pattern to your existing code looks like a lot of tedious, error-prone, ungrateful, repetitive, manual labour. It is a major chore when your project has dozens of classes, let alone hundreds or thousands. 
 
 ![Manual labour](https://github.com/cleder/talks/blob/main/crepr/manual-labour.jpg?raw=true)
 
 > Being a developer, I’m too lazy to spend 8 hours mindlessly performing a function, but not too lazy to spend 16 hours automating it.
-> <cite>Timothy Crosley</cite>
+> <cite>[Timothy Crosley](https://github.com/timothycrosley)</cite>
 
 ![A Python coding](https://github.com/cleder/talks/blob/main/crepr/scriting-pyhon.jpg?raw=true)
 
