@@ -179,7 +179,7 @@ The representation looks much better
 >>> track = Track.from_string(doc, ns="")
 >>> track
 Track(
-    ns="",
+    ns="http://www.google.com/kml/ext/2.2",
     id="",
     target_id="",
     extrude=None,
