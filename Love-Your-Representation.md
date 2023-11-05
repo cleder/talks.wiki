@@ -26,7 +26,7 @@ Think of a Python object as a toy. When we want to describe this toy to someone,
 
 An example is the `datetime` module.
 
-```
+```python
 >>> import datetime
 >>> now = datetime.datetime.utcnow()
 >>> now
@@ -36,7 +36,7 @@ datetime.datetime(2023, 11, 3, 18, 55, 45, 862092)
 
 Data classes provide a nice implementation.
 
-```
+```python
 >>> from dataclasses import dataclass
 >>> 
 >>> @dataclass
@@ -53,8 +53,9 @@ InventoryItem(name='python', unit_price=897, quantity_on_hand=0)
 
 ![Weird python](https://github.com/cleder/talks/blob/main/crepr/weird-python.jpg?raw=true)
 
-In the Python Standard Library, we also find some weird examples
-```
+In the Python Standard Library, we also find some weird examples.
+
+```python
 >>> from enum import Enum
 >>> 
 >>> class DataType(Enum):
@@ -74,7 +75,7 @@ In the Python Standard Library, we also find some weird examples
 
 But that can be overridden (this is copied from: "3.12.0 Documentation » The Python Standard Library » Data Types » enum — Support for enumerations")
 
-```
+```python
 >>> from enum import auto
 >>> class OtherStyle(Enum):
 ...     ALTERNATE = auto()
@@ -109,7 +110,7 @@ Implementing a meaningful `__repr__` method is a good practice because it provid
 
 [fastkml](https://github.com/cleder/fastkml) is a library to work with `<KML />` a geospatial `<XML />` format. 
 
-```
+```python
 >>> from fastkml.gx import Track
 >>> doc = """
 ...     <gx:Track xmlns:gx="http://www.google.com/kml/ext/2.2"
@@ -129,7 +130,7 @@ Implementing a meaningful `__repr__` method is a good practice because it provid
 
 Out of the box, python provides an unambiguous representation.
 
-```
+```python
 >>> track = Track.from_string(doc, ns="")
 <fastkml.gx.Track object at 0x7f3d3b5fa230>
 >>> 
@@ -139,7 +140,7 @@ That is not much help.
 
 The `__init__` method of this class is defined as:
 
-```
+```python
 class Track(_Geometry):
     """A track describes how an object moves through the world over a given time period."""
     def __init__(
@@ -157,7 +158,7 @@ class Track(_Geometry):
 
 When we define the `__repr__` like
 
-```
+```python
     def __repr__(self) -> str:
         return (
             f"{self.__class__.__name__}("
@@ -174,7 +175,7 @@ When we define the `__repr__` like
 
 The representation looks much better
 
-```
+```python
 >>> track = Track.from_string(doc, ns="")
 >>> track
 Track(
@@ -234,7 +235,7 @@ A Python script that takes a file name as a command-line argument, imports the s
 
 Given the file `tests/classes/kw_only_test.py` with the contents:
 
-```
+```python
 class KwOnly:
     def __init__(self, name: str, *, age: int) -> None:
         self.name = name
@@ -243,13 +244,13 @@ class KwOnly:
 
 The command:
 
-```
+```bash
 ❯ crepr tests/kw_only_test.py
 ```
 
 produces
 
-```
+```python
 class KwOnly:
     def __init__(self, name: str, *, age: int) -> None:
         self.name = name
@@ -265,7 +266,7 @@ class KwOnly:
 
 The `repr()` of an instance of this class will be:
 
-```
+```python
 >>> from tests.classes.kw_only_test import KwOnly
 >>> kwo = KwOnly('Christian', age=25)
 >>> kwo
