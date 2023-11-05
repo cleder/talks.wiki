@@ -198,7 +198,9 @@ Implementing this pattern to your existing code looks like a lot of tedious, err
 
 ## [crepr](https://github.com/cleder/crepr)
 
-It is pronounced like Americans and Australians pronounce crêpe, the French pancake. 
+It is pronounced "kraypr" (/kɹeɪpr/) like Americans and Australians pronounce crêpe, the French pancake. 
+
+[![XKCD crepe ](https://imgs.xkcd.com/comics/crepe.png)](https://xkcd.com/2619/)
 
 ![crepe](https://github.com/cleder/talks/blob/main/crepr/crepe.jpg?raw=true)
 
