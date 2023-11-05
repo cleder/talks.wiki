@@ -24,21 +24,7 @@ Think of a Python object as a toy. When we want to describe this toy to someone,
 
 ![Tech Python](https://github.com/cleder/talks/blob/main/crepr/tech-python.jpg?raw=true)
 
-Out of the box, python provides an unambiguous representation.
-
-```
->>> class Simple:
-...     pass
-... 
->>> simple = Simple()
->>> simple
-<__main__.Simple object at 0x7f3d3b5fa230>
->>> 
-```
-
-That is not much help.
-
-A better example is the `datetime` module.
+An example is the `datetime` module.
 
 ```
 >>> import datetime
@@ -102,9 +88,23 @@ But that can be overridden (this is copied from: "3.12.0 Documentation » The Py
 OtherStyle.ALTERNATE
 ```
 
-![Polished python](https://github.com/cleder/talks/blob/main/crepr/polished-python.jpg?raw=true)
+### ![Polished python](https://github.com/cleder/talks/blob/main/crepr/polished-python.jpg?raw=true)
 
-A more polished example is [fastkml](https://github.com/cleder/fastkml)
+## Why should I care about implementing a `__repr__`?
+
+Implementing a `__repr__` method for your Python classes can be valuable for several reasons, particularly in debugging, development, and logging:
+
+Debugging: When you're debugging your code, having a well-defined `__repr__` method can provide you with a clear and informative representation of an object's state. This can help you quickly identify issues and understand the data stored in an object, making debugging more efficient.
+
+- *Development*: During development, you may frequently need to inspect the contents of objects for testing and problem-solving. A useful `__repr__` method can simplify this process by displaying relevant object details, helping you develop and fine-tune your code more effectively.
+- *Logging*: When you log information about your program's execution, having a good `__repr__` method can be invaluable. Logging the string representation of objects can help you track the program's state, record important data, and diagnose issues when they occur.
+- *Readable Output*: A well-implemented `__repr__` method can provide human-readable output, making it easier to understand the state of objects. This is especially useful when you need to inspect the program's behavior during development or debugging.
+- *Interactive Environments*: In interactive Python environments like Jupyter notebooks, IPython, and REPL, the `__repr__` method is used automatically when you evaluate an object. This makes it convenient to understand and explore the object's content without explicitly calling the `__repr__` method.
+- *Documentation and Exploration*: When working with libraries and frameworks, having a descriptive `__repr__` can enhance the documentation and help others understand how to use your classes effectively. It also makes it easier for colleagues or users to explore and experiment with your code.
+
+Implementing a meaningful `__repr__` method is a good practice because it provides a clear and informative way to represent your objects, making your code more maintainable, debuggable, and user-friendly. It's especially useful when you need to interact with and understand objects during the development and debugging process.
+
+An example from [fastkml](https://github.com/cleder/fastkml) a library to work with `KML` a geospatial `XML` format. 
 
 ```
 >>> from fastkml.gx import Track
@@ -122,6 +122,56 @@ A more polished example is [fastkml](https://github.com/cleder/fastkml)
 ...         <gx:coord>-122.20 37.37 147.00</gx:coord>
 ...     </gx:Track>
 ... """
+```
+
+Out of the box, python provides an unambiguous representation.
+
+```
+>>> track = Track.from_string(doc, ns="")
+<fastkml.gx.Simple object at 0x7f3d3b5fa230>
+>>> 
+```
+
+That is not much help.
+
+The `__init__` method of this class is defined as:
+
+```
+class Track(_Geometry):
+    """A track describes how an object moves through the world over a given time period."""
+    def __init__(
+        self,
+        *,
+        ns: Optional[str] = None,
+        id: Optional[str] = None,
+        target_id: Optional[str] = None,
+        extrude: Optional[bool] = False,
+        tessellate: Optional[bool] = False,
+        altitude_mode: Optional[AltitudeMode] = None,
+        track_items: Optional[Sequence[TrackItem]] = None,
+    ) -> None:
+```
+
+When we define the `__repr__` like
+
+```
+    def __repr__(self) -> str:
+        return (
+            f"{self.__class__.__name__}("
+            f"ns={self.ns!r}, "
+            f"id={self.id!r}, "
+            f"target_id={self.target_id!r}, "
+            f"extrude={self.extrude!r}, "
+            f"tessellate={self.tessellate!r}, "
+            f"altitude_mode={self.altitude_mode}, "
+            f"track_items={self.track_items!r}"
+            ")"
+        )
+```
+
+The representation looks much better
+
+```
 >>> track = Track.from_string(doc, ns="")
 >>> track
 Track(
@@ -151,35 +201,6 @@ Track(
 )
 ```
 
-This is implemented as 
-```
-class Track(_Geometry):
-    """A track describes how an object moves through the world over a given time period."""
-    def __init__(
-        self,
-        *,
-        ns: Optional[str] = None,
-        id: Optional[str] = None,
-        target_id: Optional[str] = None,
-        extrude: Optional[bool] = False,
-        tessellate: Optional[bool] = False,
-        altitude_mode: Optional[AltitudeMode] = None,
-        track_items: Optional[Sequence[TrackItem]] = None,
-    ) -> None:
-         ...
-    def __repr__(self) -> str:
-        return (
-            f"{self.__class__.__name__}("
-            f"ns={self.ns!r}, "
-            f"id={self.id!r}, "
-            f"target_id={self.target_id!r}, "
-            f"extrude={self.extrude!r}, "
-            f"tessellate={self.tessellate!r}, "
-            f"altitude_mode={self.altitude_mode}, "
-            f"track_items={self.track_items!r}"
-            ")"
-        )
-```
 
 The pattern is simple, construct a string out of the objects attributes for each parameter in the `__init__` method.
 
@@ -206,45 +227,46 @@ It is pronounced "kraypr" (/kɹeɪpr/) like Americans and Australians pronounce 
 
 A Python script that takes a file name as a command-line argument, imports the specified module, and then prints a `__repr__` method for each class defined in the module. It creates the `__repr__` by inspecting the keyword arguments of the `__init__` method of the class.
 
-```
-❯ crepr --help
-Usage: crepr [OPTIONS] FILE_NAME
+## Example
 
-  Create a __repr__ method for each class in the specified file.
+Given the file `tests/classes/kw_only_test.py` with the contents:
 
-Arguments:
-  FILE_NAME  [required]
-
-Options:
-  --help                          Show this message and exit.
-```
-
-For a class definition like
 ```
 class KwOnly:
-
     def __init__(self, name: str, *, age: int) -> None:
-        """Initialize the class."""
-        self.name = name 
-        self.age = age  
+        self.name = name
+        self.age = age
 ```
 
-The output is
+The command:
+
+```
+❯ crepr tests/kw_only_test.py
+```
+
+produces
+
 ```
 class KwOnly:
-    """The happy path class."""
-
     def __init__(self, name: str, *, age: int) -> None:
-        """Initialize the class."""
-        self.name = name 
-        self.age = age 
- 
+        self.name = name
+        self.age = age
+
     def __repr__(self) -> str:
-        """Return the string (c)representation of KwOnly"""
-        return (f'{self.__class__.__name__}('
+        """Create a string (c)representation for KwOnly."""
+        return (f'{self.__class__.__module__}.{self.__class__.__name__}('
             f'name={self.name!r}, '
             f'age={self.age!r}, '
         ')')
+```
+
+The `repr()` of an instance of this class will be:
+
+```
+>>> from tests.classes.kw_only_test import KwOnly
+>>> kwo = KwOnly('Christian', age=25)
+>>> kwo
+tests.classes.kw_only_test.KwOnly(name='Christian', age=25, )
 ```
 
 It is Unix-ish, does just one thing: it prints the modified file to `StdOut` so you can redirect or pipe the output.
