@@ -104,7 +104,9 @@ Debugging: When you're debugging your code, having a well-defined `__repr__` met
 
 Implementing a meaningful `__repr__` method is a good practice because it provides a clear and informative way to represent your objects, making your code more maintainable, debuggable, and user-friendly. It's especially useful when you need to interact with and understand objects during the development and debugging process.
 
-An example from [fastkml](https://github.com/cleder/fastkml) a library to work with `KML` a geospatial `XML` format. 
+![Inspection of a python](https://github.com/cleder/talks/blob/main/crepr/inspect-python.jpg?raw=true)
+
+An example from [fastkml](https://github.com/cleder/fastkml) a library to work with `<KML />` a geospatial `<XML />` format. 
 
 ```
 >>> from fastkml.gx import Track
@@ -284,7 +286,7 @@ You don't have to work in an unsafe environment when you contribute to this proj
 
 It is still in its infancy, but you can install it from [PyPI](https://pypi.org/project/crepr/).
 
-![Baby python](https://github.com/cleder/talks/blob/main/crepr/baby-dino.jpg?raw=true)
+![Baby python](https://github.com/cleder/talks/blob/main/crepr/baby-python.jpg?raw=true)
 
 That is it,
 Give your representations some love.
