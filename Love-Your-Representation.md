@@ -106,7 +106,9 @@ Implementing a meaningful `__repr__` method is a good practice because it provid
 
 ![Inspection of a python](https://github.com/cleder/talks/blob/main/crepr/inspect-python.jpg?raw=true)
 
-An example from [fastkml](https://github.com/cleder/fastkml) a library to work with `<KML />` a geospatial `<XML />` format. 
+### Example
+
+[fastkml](https://github.com/cleder/fastkml) is a library to work with `<KML />` a geospatial `<XML />` format. 
 
 ```
 >>> from fastkml.gx import Track
@@ -130,7 +132,7 @@ Out of the box, python provides an unambiguous representation.
 
 ```
 >>> track = Track.from_string(doc, ns="")
-<fastkml.gx.Simple object at 0x7f3d3b5fa230>
+<fastkml.gx.Track object at 0x7f3d3b5fa230>
 >>> 
 ```
 
@@ -229,7 +231,7 @@ It is pronounced "kraypr" (/kɹeɪpr/) like Americans and Australians pronounce 
 
 A Python script that takes a file name as a command-line argument, imports the specified module, and then prints a `__repr__` method for each class defined in the module. It creates the `__repr__` by inspecting the keyword arguments of the `__init__` method of the class.
 
-## Example
+### Example
 
 Given the file `tests/classes/kw_only_test.py` with the contents:
 
