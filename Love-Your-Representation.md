@@ -73,7 +73,7 @@ In the Python Standard Library, we also find some weird examples.
 <DataType.uint: 'uint'>
 ```
 
-But that can be overridden (this is copied from: "3.12.0 Documentation » The Python Standard Library » Data Types » enum — Support for enumerations")
+But that can be overridden (this is copied from: [3.12.0 Documentation » The Python Standard Library » Data Types » enum — Support for enumerations](https://docs.python.org/3/library/enum.html#enum.Enum.__repr__))
 
 ```python
 >>> from enum import auto
