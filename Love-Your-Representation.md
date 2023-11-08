@@ -28,6 +28,7 @@ There are two ways out that Python provides us with, out of the box, to convert 
 | `'%s' % simple`  | `'%r' % simple` |  
 | `'{}'.format(simple)` | `'{!r}'.format(simple)` |  
 | `f'{simple}'` | `f'{simple!r}'` |  
+| Output |    
 | `'My name is Christian'` | `'Simple(Christian)'` |    
 
 F-Srings in newer Python versions also provide a nice shortcut: `f'{simple=}'` will produce `'simple=Simple(Christian)'`.
