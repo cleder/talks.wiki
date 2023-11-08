@@ -4,6 +4,8 @@ Embrace the power of `__repr__`
 
 ![Python Representation](https://github.com/cleder/talks/blob/main/crepr/python-representation.jpg?raw=true)
 
+## Usage
+
 There are two ways out that Python provides us with, out of the box, to convert an object into a string: `__str__` and `__repr__`.
 `__str__` gets all the love, `__repr__` is a bit more obscure.
 
@@ -26,7 +28,9 @@ There are two ways out that Python provides us with, out of the box, to convert 
 | `'%s' % simple`  | `'%r' % simple` |  
 | `'{}'.format(simple)` | `'{!r}'.format(simple)` |  
 | `f'{simple}'` | `f'{simple!r}'` |  
-|   | `f'{simple=}'` |    
+| `'My name is Christian'` | `'Simple(Christian)'` |    
+
+F-Srings in newer Python versions also provide a nice shortcut: `f'{simple=}'` will produce `'simple=Simple(Christian)'`.
 
 
 ![Python loves string](https://github.com/cleder/talks/blob/main/crepr/love-string.jpg?raw=true)
@@ -61,6 +65,7 @@ Implementing a meaningful `__repr__` method is a good practice because it provid
 
 ![Inspection of a python](https://github.com/cleder/talks/blob/main/crepr/inspect-python.jpg?raw=true)
 
+## Examples From The Python Standard Library
 
 An example is the `datetime` module.
 
