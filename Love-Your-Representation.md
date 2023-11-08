@@ -14,6 +14,30 @@ What is the difference anyway?
 * `__str__` is meant to define the "informal" or user-friendly string representation of an object. It's used when you want to provide a human-readable description of the object.
 * `__repr__` is meant for the "formal" or unambiguous string representation of an object. It's used for debugging, development, and to represent the object in a way that could be used to recreate the same object.
 
+```
+>>> class Simple:
+...     def __init__(self, name):
+...             self.name = name
+...     def __str__(self):
+...             return f'My name is {self.name}'
+...     def __repr__(self):
+...             return f'Simple({self.name})'
+... 
+>>> simple = Simple('Christian')
+```
+
+
+| `__str__`  | `__repr__` |  
+|------------|------------|
+| `print(simple)` | `repr(simple)`| 
+| `'%s' % simple`  | `'%r' % simple` |  
+| `'{}'.format(simple)` | `'{!r}'.format(simple)` |  
+| `f'{simple}'` | `f'{simple!r}'` |  
+|   | `f'{simple=}'` |  
+|   |   |  
+|   |   |  
+
+
 Think of a Python object as a toy. When we want to describe this toy to someone, we can use two ways:
 
 `__str__` is like giving a friendly and simple description of the toy. It's what we tell our friends when we want them to know what the toy looks like or what it does. It's like saying, "This toy is colourful and fun to play with!"
@@ -290,7 +314,10 @@ It is still in its infancy, but you can install it from [PyPI](https://pypi.org/
 
 ![Baby python](https://github.com/cleder/talks/blob/main/crepr/baby-python.jpg?raw=true)
 
-That is it,
+## Summary 
+
+Implementing a `__repr__` method is a best practice as it improves the debugging and development process, enhances code readability, and aids in effective communication of your object's structure and state.
+
 Give your representations some love.
 
 ❤️`.__repr__(self) -> str:`
