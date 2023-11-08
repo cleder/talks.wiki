@@ -1,6 +1,6 @@
 ![A dinosaur in the vaults of paranassus](https://github.com/cleder/talks/blob/main/crepr/paranassus-dinosaur.jpg?raw=true)
 
-Embrace the power of `__repr__`
+# Embrace the power of `__repr__`
 
 ![Python Representation](https://github.com/cleder/talks/blob/main/crepr/python-representation.jpg?raw=true)
 
