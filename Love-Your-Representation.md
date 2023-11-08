@@ -112,7 +112,7 @@ Even in the Python Standard Library the implementation of `__repr__` may vary.
 <DataType.uint: 'uint'>
 ```
 
-But that can be overridden (this is copied from: [3.12.0 Documentation » The Python Standard Library » Data Types » enum — Support for enumerations](https://docs.python.org/3/library/enum.html#enum.Enum.__repr__))
+This is not undisputed and can be overridden (this is copied from: [3.12.0 Documentation » The Python Standard Library » Data Types » enum — Support for enumerations](https://docs.python.org/3/library/enum.html#enum.Enum.__repr__))
 
 ```python
 >>> from enum import auto
@@ -129,7 +129,6 @@ OtherStyle.ALTERNATE
 ```
 
 ### ![Polished python](https://github.com/cleder/talks/blob/main/crepr/polished-python.jpg?raw=true)
-
 
 ### Example
 
