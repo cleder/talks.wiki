@@ -188,7 +188,7 @@ The ultimate goal is to bolster testing by moving beyond traditional practices a
 
 ## Quis custodiet ipsos custodes?
   
-### lack of faith
+![Lack of Faith](https://github.com/cleder/talks/blob/main/images/lack-of-faith-darth-vader.gif?raw=true)
 
 "Who watches the watchmen?" is a question that resonates in many contexts, and in the realm of testing code, the reliability of your tests is a critical concern. Test coverage, often seen as the gold standard, isn't a guarantee of thoroughness. That's where mutation testing tools like Mutmut come into play.
 
@@ -239,11 +239,44 @@ The five CUPID properties are:
 - [**D**omain-based](https://dannorth.net/cupid-for-joyful-coding/#domain-based): the solution domain models the problem domain in language and structure
 
 
-These principles guide better code creation, emphasizing maintainability and extensibility over perfection. They're guidelines rather than hard rules, not natural laws like *Isaac Newtons* **Principia**.  
+These principles guide better code creation, emphasizing maintainability and extensibility over perfection. They are guidelines, good advice, rather than hard rules, not natural laws like *Isaac Newtons* **Philosophiæ Naturalis Principia Mathematica**.  
+
+![Isaac Newton](https://github.com/cleder/talks/blob/main/images/isaac-newton.jpg?raw=true)
 
 In refactoring, remember that perfection can impede progress and  "perfect is the opposite of done". Refactoring is an iterative process that leads to better code incrementally. Code doesn’t need to be perfect but useful. The goal is maintainability and improvement over time rather than perfection at once. 
 It is important to focus on creating code that is maintainable and extensible, rather than striving for perfection.
 
 
-## Take Away
+## Examples of "Hypermodernization"
 
+> “Talk is cheap. Show me the code.”
+> ― <cite>Linus Torvalds</cite>
+
+While most of my 'hypermodernizing' was done on proprietary code, there is a good example in [pygeoif](https://github.com/cleder/pygeoif), which was brought up to the standard 10 years after the first version was released. The [diff](https://github.com/cleder/pygeoif/compare/0.6...main) is not very helpful, almost every line was touched in the end, but you can compare the [version 0.6](https://github.com/cleder/pygeoif/tree/0.6) to the current implementation. [FastKML](https://github.com/cleder/fastkml) is still actively in the process of modernizing and refactoring.
+
+## Links
+
+- [Hypermodern Python](https://cjolowicz.github.io/posts/hypermodern-python-01-setup/)
+- [Hypermodern Python Cookiecutter](https://github.com/cjolowicz/cookiecutter-hypermodern-python)
+- [Hypermodern Python Tooling](https://www.oreilly.com/library/view/hypermodern-python-tooling/9781098139575/)
+
+[Tools](https://github.com/cleder/talks#tools)
+
+- [Awesome Python Code Formatters](https://github.com/life4/awesome-python-code-formatters)
+- [Awesome Flake8 Extensions](https://github.com/DmytroLitvinov/awesome-flake8-extensions)
+- [Awesome Python Typing](https://github.com/typeddjango/awesome-python-typing)
+- [Awesome Python Testing](https://github.com/cleder/awesome-python-testing)
+- [Awesome PyTest](https://github.com/augustogoulart/awesome-pytest)
+
+[Security](https://github.com/cleder/talks#security)
+
+- [Bandit](https://github.com/PyCQA/bandit) is a tool designed to find common security issues in Python code.
+- [GuardDog](https://github.com/datadog/guarddog) is a CLI tool that allows to identify malicious PyPI packages.
+- [Safety](https://github.com/pyupio/safety) checks Python dependencies for known security vulnerabilities and suggests the proper remediation for vulnerabilities detected.
+
+## EuroPython 2022, PyCon Ireland Dublin 2022, Limerick 2023 Presentations
+
+[Slides](https://github.com/cleder/talks#slides)
+[A Tale of Two Kitchens](https://github.com/cleder/ep2022/blob/main/slides.pdf) Hypermodernizing Your Codebase.
+
+[EuroPython 2022 Recording](https://youtu.be/uwmQgCrCh2s)
