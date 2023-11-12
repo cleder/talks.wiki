@@ -95,40 +95,96 @@ Automated security scanning tools are out there as well. Bugbear is not a securi
 > “When a measure becomes a target, it ceases to be a good measure.”
 > -- Goodhart's Law
 
-The easiest thing to measure is your test coverage, with tools like Coverage and Diff Cover. The next thing that is easy to measure is the complexity of your code, with tools such as McCabe, Radon, Xenon, and Lizard. Lizard is particularly helpful as if it thinks the code is too complex, it most likely is. Cognitive Complexity, a Flake8 plugin, is a newer tool which takes into account how humans process code, including decision points and recursions.
+The adage "You improve what you measure" underscores the significance of tracking metrics for improvement. This principle is intertwined with Goodhart's Law, stating that when a measure becomes the sole focus or goal, it loses its value as an effective metric.
+
+In the realm of codebase modernization, certain metrics can guide the process:
+
+Test Coverage: Tools such as Coverage and Diff Cover assess how much of your code is under test coverage. While high coverage is valuable, the focus isn't just on achieving a specific percentage. It's crucial to ensure the tests are meaningful and effectively cover the essential aspects of the codebase.
+
+Code Complexity: Metrics like [McCabe](https://pypi.org/project/mccabe/), [Radon](https://pypi.org/project/radon/), [Xenon](https://pypi.org/project/xenon/), and [Lizard](https://pypi.org/project/lizard/) help evaluate the complexity of code. Lizard, in particular, is an efficient tool, capable of identifying highly complex code sections. It's considered helpful because if Lizard deems code complex, it likely needs simplification or better structuring. [Cognitive Complexity](https://pypi.org/project/cognitive-complexity/), also available as a [Flake8 plugin](https://pypi.org/project/flake8-cognitive-complexity/), further aids in assessing how humans perceive and interpret code, encompassing factors like decision points and recursive patterns.
+
+These measures are essential for monitoring and understanding aspects of the codebase that might need improvement. However, it's important not to merely aim for high numbers or low complexity scores. Rather, they should act as guiding posts in the pursuit of maintainable, readable, and efficient code. These metrics help identify areas that might benefit from refactoring, thereby contributing to a more organized, maintainable, and scalable codebase. The focus remains on understanding these metrics to make informed decisions for better code quality rather than solely targeting certain percentages.
 
 [![hygrometer](https://imgs.xkcd.com/comics/hygrometer.png)](https://xkcd.com/2060/)
 
 ## Typing
 
-We want our code to be hyper-modern, so using Mypy is a great way to ensure that our types are correct. However, it can be a big challenge to manually type-annotate legacy code. Luckily, there's MonkeyType, which observes the types flowing into and out of your functions and provides a rough draft of type annotations. Facebook's answer to Mypy, Pyre, has a command called `infer` which infers the types from code flow, as well as the types that are already present in the code. Similarly, Google's PyType has a slightly different command-line interface. We can also type-check at runtime with tools like Typeguard. However, these come with an overhead and you may mot want to use them in a production environment. Typeguard can be used for testing to ensure that the right types are being passed around when you run your tests.
+The pursuit of a hyper-modern codebase involves ensuring type correctness, an area where Mypy serves as an invaluable tool. Yet, implementing proper type annotations, especially in legacy code, can pose a significant challenge. Here's a more detailed expansion of the tools and methods to address this challenge:
+
+Mypy and Manual Annotation:
+[Mypy](https://mypy-lang.org/) stands as an essential static type-checking tool. Its primary function is to verify the correctness of types in your codebase. However, manually annotating types in legacy code can be laborious and time-consuming.
+
+MonkeyType:
+To alleviate the burden of manual annotation, [MonkeyType](https://github.com/Instagram/MonkeyType) offers a clever solution. It dynamically observes the types entering and leaving functions during code execution. Based on this observation, it generates a preliminary draft of type annotations. This significantly reduces the effort needed to add type hints to legacy code.
+
+Pyre, PyRight and PyType:
+[Pyre](https://pyre-check.org/) from Meta, [pyright](https://microsoft.github.io/pyright/) from Microsoft and [PyType](https://google.github.io/pytype/) from Google provide additional assistance. They can 'infer' types based on code flow and existing types within the code. 
+
+infer-types CLI Tool:
+The [infer-types](https://github.com/orsinium-labs/infer-types#infer-types) CLI tool is another beneficial asset. This tool automatically inserts initial annotations, acting as a useful starting point for adding type hints to the codebase.
+
+Type-Checking at Runtime with Typeguard:
+[Typeguard](https://typeguard.readthedocs.io/) enables runtime type checking in a development environment. It is extremely helpful in ensuring that correct types are being passed around during testing, even if you do not want to activate strict runtime typechecking in your production environment.
+
+These tools and methods collectively aid in the process of introducing type annotations, especially in the context of legacy code. They offer a spectrum of options for reducing the manual overhead and ensuring type correctness, enabling developers to gradually upgrade and modernize the codebase with better type safety without significantly disrupting existing operations.
 
 ## Tests
 
 ![I have a very particular set of skills](https://github.com/cleder/ep2022/blob/main/specific-skills.jpg?raw=true)
 
-Tests need a little love too when we are hyper modernizing our code.
-Writing unit tests still makes the code much more readable and precise, and `Pytestify` and `Unittest2Pytest` are both tools to convert old unit tests into Pytests.
-The Hyper Modern Python's article series doesn't have a strong opinion on testing, apart from `Pytest`.
 
-The Hypothesis library is a property-based testing framework for Python that allows you to write tests that automatically generate input data based on certain properties or invariants of your code. Some of the advantages of using Hypothesis include:
+Hypothesis for Property-Based Testing:
+Enter , a Python library facilitating property-based testing. It offers a distinct advantage by 
 
-- Comprehensive testing: By generating a wide range of input data, Hypothesis can help you find edge cases and unexpected behaviors that might not be caught by traditional, manually written tests.
-- Reduced test maintenance: Since Hypothesis tests are based on properties of the code rather than specific input data, they are less likely to break when the code is refactored or changed.
-- Increased confidence in code: By testing a wide range of inputs and edge cases, Hypothesis can give you more confidence that your code is correct and behaves as expected.
-- Easy to use: Hypothesis is easy to integrate into existing test suites and has a simple, intuitive API.
-- Easy debugging: In case of test failure, the Hypothesis library provides an easy way to reproduce the failing test case, which can help debugging the issue.
-- Support for different types: Hypothesis supports different types of input, including integers, strings, lists, and dictionaries.
-Using Hypothesis can help you write more comprehensive and robust tests that are less prone to break when your code changes and provides an easy way to debug test failures.
-Writing tests with Hypothesis frees you from the tedium of deciding on and writing out specific inputs to test.
-The `hypothesis.extra.ghostwriter` module can write your test functions for you!
-The idea is to provide an easy way to start property-based testing, and a seamless transition to more complex test code - because ghostwritten tests are source code that you could have written for yourself.
+When adopting a hyper-modern approach, it's crucial to revamp and improve the testing ecosystem. Consider the following key aspects:
 
-For working with web APIs, there's `SchemaThesis`, which is built on `Hypothesis`.
-It generates tests and data based on an OpenAPI or GraphQL specification and can be used as a service without any coding knowledge.
+1. **Unit Tests Readability and Transition:**
+   Enhancing unit tests contributes significantly to code readability and precision. Tools like `Pytestify` and `Unittest2Pytest` serve as effective means to convert old-style unit tests into Pytest format, aligning them with modern testing standards.
 
-But who is watching the watchmen?
-How do you know that your tests are actually testing what you think they are, and that 100% test coverage is really enough? Mutmut, a mutation testing tool, can help answer this. It runs all of the tests and then changes something in the code to see if the test breaks. If it passes, that's a surviving mutant, which is a bad thing, meaning the test didn't test for that. However, using Mutmut takes more time than MonkeyType, and the tests can take even longer to run - so you need to be specific about what you want to test.
+2. **Testing Beyond Pytest:**
+   While the Hyper Modern Python series doesn’t take a stringent stance on testing beyond Pytest, it’s vital to explore advanced testing methodologies.
+
+3. **Hypothesis for Property-Based Testing:**
+   [Hypothesis](https://hypothesis.works/) is a Python library facilitating property-based testing. It offers a distinct advantage by generating a wide array of input data based on specified properties or invariants within the code. The perks of Hypothesis include:
+   - **Comprehensive Testing:** Hypothesis uncovers edge cases and unexpected behaviors that conventional tests might miss.
+   - **Reduced Test Maintenance:** Tests based on properties are less prone to breaking when the code undergoes refactoring or alterations.
+   - **Enhanced Confidence:** By testing diverse inputs and edge cases, Hypothesis enhances confidence in code correctness.
+   - **Ease of Integration:** The library seamlessly integrates into existing test suites with a straightforward API.
+   - **Simplified Debugging:** In case of test failures, Hypothesis simplifies the reproduction of the failed test case, aiding in debugging.
+
+4. **Advantages of Hypothesis:**
+   - **Diverse Input Types Support:** Hypothesis accommodates various input types, including integers, strings, lists, and dictionaries, making testing more thorough and reliable.
+   - **Ease of Writing and Debugging:** Writing tests with Hypothesis reduces the burden of generating specific inputs for tests. The `hypothesis.extra.ghostwriter` module automatically generates test functions, providing a smooth entry into property-based testing.
+
+The ultimate goal is to bolster testing by moving beyond traditional practices and incorporating property-based testing methods. This not only enriches the testing suite with a broader scope but also reduces maintenance efforts, fortifying code against unexpected flaws and changes.
+
+
+`SchemaThesis` serves as a powerful tool, especially when working with web APIs, and here's how it can enhance your testing capabilities:
+
+1. **API Testing and Schema Verification:**
+   `SchemaThesis` operates in close conjunction with `Hypothesis` to provide a comprehensive framework for web API testing. It streamlines the generation of tests and data by aligning them with OpenAPI or GraphQL specifications. This approach ensures the thorough validation of APIs against predetermined schemas.
+
+2. **Service Accessibility:**
+   One of the standout features of `SchemaThesis` is its flexibility as a service. It can be effortlessly utilized without necessitating deep coding or technical knowledge. This accessibility enables users without extensive programming backgrounds to take full advantage of its testing capabilities.
+
+3. **Automated Test Data Generation:**
+   By interfacing with the OpenAPI or GraphQL specifications, `SchemaThesis` automates the creation of test scenarios and data points that comply with the defined API schema. This function significantly enhances testing robustness and ensures that the API remains compliant with its expected behavior.
+
+4. **Efficient Schema-Driven Testing:**
+   Leveraging a schema-driven approach to API testing ensures that the generated tests are aligned with the expected structure, input, and output of the API. This methodology boosts efficiency and coverage in the testing phase, providing greater confidence in the API's behavior under various conditions.
+
+5. **User-Friendly Testing Solution:**
+   Its simplified approach allows users to easily point the tool at an OpenAPI or GraphQL specification, enabling the generation of comprehensive test data without delving into intricate coding or complex testing procedures.
+
+`SchemaThesis` offers a user-friendly and efficient way to test web APIs by utilizing predefined specifications and automatically generating test scenarios and data. This approach ensures adherence to the specified schema, allowing for robust and comprehensive testing without requiring an extensive coding background.
+
+"Who watches the watchmen?" is a question that resonates in many contexts, and in the realm of testing code, the reliability of your tests is a critical concern. Test coverage, often seen as the gold standard, isn't a guarantee of thoroughness. That's where mutation testing tools like Mutmut come into play.
+
+Mutmut introduces a clever approach to scrutinizing your tests. It evaluates the effectiveness of your test suite by slightly altering the code after the tests have been written. If a test fails after a minor change, that's a good sign; it means the test is robust enough to catch those changes. But if the test passes even after the code change, it indicates that the test isn't effectively detecting that alteration – this is what Mutmut terms a "surviving mutant."
+
+While it's a powerful tool for enhancing test quality, mutation testing like Mutmut comes with a caveat: it can significantly extend the duration of your testing process. The exhaustive nature of this tool means that comprehensive testing might take a long time. Consequently, it's crucial to be selective about what you test with Mutmut to keep the testing duration manageable. Focusing on the core business logic or key functionalities is an effective strategy to use Mutmut without significantly extending the test execution time.
+
+By selectively targeting specific areas of code or the most crucial functions, you can effectively leverage Mutmut to ensure the strength and accuracy of your tests, thus enhancing their reliability and impact without unduly extending your testing time.
 
 ## Upgrades
 
