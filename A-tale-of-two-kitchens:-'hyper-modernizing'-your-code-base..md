@@ -146,8 +146,7 @@ These tools and methods collectively aid in the process of introducing type anno
 ![I have a very particular set of skills](https://github.com/cleder/ep2022/blob/main/specific-skills.jpg?raw=true)
 
 
-Hypothesis for Property-Based Testing:
-Enter , a Python library facilitating property-based testing. It offers a distinct advantage by 
+### Property-Based Testing with Hypothesis
 
 When adopting a hyper-modern approach, it's crucial to revamp and improve the testing ecosystem. Consider the following key aspects:
 
@@ -172,7 +171,7 @@ When adopting a hyper-modern approach, it's crucial to revamp and improve the te
 The ultimate goal is to bolster testing by moving beyond traditional practices and incorporating property-based testing methods. This not only enriches the testing suite with a broader scope but also reduces maintenance efforts, fortifying code against unexpected flaws and changes.
 
 
-`SchemaThesis` serves as a powerful tool, especially when working with web APIs, and here's how it can enhance your testing capabilities:
+[SchemaThesis](https://github.com/schemathesis/schemathesis) is a powerful tool, especially when working with web APIs, and here's how it can enhance your testing capabilities:
 
 1. **API Testing and Schema Verification:**
    `SchemaThesis` operates in close conjunction with `Hypothesis` to provide a comprehensive framework for web API testing. It streamlines the generation of tests and data by aligning them with OpenAPI or GraphQL specifications. This approach ensures the thorough validation of APIs against predetermined schemas.
@@ -189,7 +188,7 @@ The ultimate goal is to bolster testing by moving beyond traditional practices a
 5. **User-Friendly Testing Solution:**
    Its simplified approach allows users to easily point the tool at an OpenAPI or GraphQL specification, enabling the generation of comprehensive test data without delving into intricate coding or complex testing procedures.
 
-`SchemaThesis` offers a user-friendly and efficient way to test web APIs by utilizing predefined specifications and automatically generating test scenarios and data. This approach ensures adherence to the specified schema, allowing for robust and comprehensive testing without requiring an extensive coding background.
+`SchemaThesis` offers a user-friendly and efficient way to test web APIs by utilizing predefined specifications and automatically generating test scenarios and data. This approach ensures adherence to the specified schema, allowing for robust and comprehensive testing without requiring an extensive coding background. It is also available as a [service](https://schemathesis.io/) designed to handle the heavy lifting of API debugging so you can concentrate on delivering value with your API.
 
 ## Quis custodiet ipsos custodes?
   
