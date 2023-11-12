@@ -194,7 +194,7 @@ The ultimate goal is to bolster testing by moving beyond traditional practices a
   
 ![Lack of Faith](https://github.com/cleder/talks/blob/main/images/lack-of-faith-darth-vader.gif?raw=true)
 
-"Who watches the watchmen?" is a question that resonates in many contexts, and in the realm of testing code, the reliability of your tests is a critical concern. Test coverage, often seen as the gold standard, isn't a guarantee of thoroughness. That's where mutation testing tools like Mutmut come into play.
+"Who watches the watchmen?" is a question that resonates in many contexts, and in the realm of testing code, the reliability of your tests is a critical concern. Test coverage, often seen as the gold standard, isn't a [guarantee of thoroughness](https://dev.to/antoinecoulon/dont-target-100-coverage-387o). That's where mutation testing tools like Mutmut come into play.
 
 [Mutmut](https://mutmut.readthedocs.io/) introduces a clever approach to scrutinizing your tests. It evaluates the effectiveness of your test suite by slightly altering the code after the tests have been written. If a test fails after a minor change, that's a good sign; it means the test is robust enough to catch those changes. But if the test passes even after the code change, it indicates that the test isn't effectively detecting that alteration – this is what Mutmut terms a "surviving mutant."
 
@@ -263,6 +263,8 @@ While most of my 'hypermodernizing' was done on proprietary code, there is a goo
 - [Hypermodern Python](https://cjolowicz.github.io/posts/hypermodern-python-01-setup/)
 - [Hypermodern Python Cookiecutter](https://github.com/cjolowicz/cookiecutter-hypermodern-python)
 - [Hypermodern Python Tooling](https://www.oreilly.com/library/view/hypermodern-python-tooling/9781098139575/)
+
+[Don't target 100% coverage... but achieve it anyway!](https://dev.to/antoinecoulon/dont-target-100-coverage-387o)
 
 [Tools](https://github.com/cleder/talks#tools)
 
