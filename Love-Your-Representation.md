@@ -324,3 +324,7 @@ Give your representations some love.
 ❤️`.__repr__(self) -> str:`
 
 ![Love your repr](https://github.com/cleder/talks/blob/main/crepr/love-repr-python.jpg?raw=true)
+
+## Links
+
+- [When Should You Use .__repr__() vs .__str__() in Python?](https://realpython.com/python-repr-vs-str/)
