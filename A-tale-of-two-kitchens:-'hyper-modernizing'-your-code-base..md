@@ -90,11 +90,11 @@ A more modern alternative for `flake8` is [Ruff](https://docs.astral.sh/ruff/): 
 
 In the landscape of hypermodern Python, security is paramount. An array of automated security scanning tools exists to fortify code against vulnerabilities. While some tools primarily focus on securing the code, others offer insights into common errors and potential risks.
 
-Bugbear is not specifically a security tool but serves as an effective guard against common coding errors and pitfalls. It pinpoints and rectifies frequent mistakes like setting a list as a default value for a parameter and cautions against such practices, enhancing code robustness.
+[Bugbear](https://github.com/PyCQA/flake8-bugbear) is not specifically a security tool but serves as an effective guard against common coding errors and pitfalls. It pinpoints and rectifies frequent mistakes like setting a list as a default value for a parameter and cautions against such practices, enhancing code robustness.
 
-On the other hand, Bandit is a dedicated security scanner designed to target critical security concerns such as SQL injection and cross-site scripting exploits. It meticulously scrutinizes the codebase to identify and alert developers about possible security breaches or vulnerabilities, thus fortifying the code against potential exploitation.
+On the other hand, [Bandit](https://github.com/PyCQA/bandit) is a dedicated security scanner designed to target critical security concerns such as SQL injection and cross-site scripting exploits. It meticulously scrutinizes the codebase to identify and alert developers about possible security breaches or vulnerabilities, thus fortifying the code against potential exploitation.
 
-Safety and Dependabot complement these security tools by focusing on external dependencies. Safety takes charge of examining your dependencies, ensuring they are up-to-date and free from any known vulnerabilities. Dependabot works similarly, scanning dependencies, verifying if they're current and assessing them for potential security flaws. This function is crucial as weaknesses in external dependencies can compromise the security of the entire codebase.
+[Safety](https://github.com/pyupio/safety) and [Dependabot](https://github.com/dependabot) complement these security tools by focusing on external dependencies. Safety takes charge of examining your dependencies, ensuring they are up-to-date and free from any known vulnerabilities. Dependabot works similarly, scanning dependencies, verifying if they're current and assessing them for potential security flaws. This function is crucial as weaknesses in external dependencies can compromise the security of the entire codebase.
 
 Together, these tools form a comprehensive security net that not only secures the code directly but also safeguards against potential risks from external dependencies, ensuring the development of secure, reliable, and robust Python code within the hypermodern framework.
 
@@ -107,9 +107,9 @@ The adage "You improve what you measure" underscores the significance of trackin
 
 In the realm of codebase modernization, certain metrics can guide the process:
 
-Test Coverage: Tools such as Coverage and Diff Cover assess how much of your code is under test coverage. While high coverage is valuable, the focus isn't just on achieving a specific percentage. It's crucial to ensure the tests are meaningful and effectively cover the essential aspects of the codebase.
+**Test Coverage**: Tools such as Coverage and Diff Cover assess how much of your code is under test coverage. While high coverage is valuable, the focus isn't just on achieving a specific percentage. It's crucial to ensure the tests are meaningful and effectively cover the essential aspects of the codebase.
 
-Code Complexity: Metrics like [McCabe](https://pypi.org/project/mccabe/), [Radon](https://pypi.org/project/radon/), [Xenon](https://pypi.org/project/xenon/), and [Lizard](https://pypi.org/project/lizard/) help evaluate the complexity of code. Lizard, in particular, is an efficient tool, capable of identifying highly complex code sections. It's considered helpful because if Lizard deems code complex, it likely needs simplification or better structuring. [Cognitive Complexity](https://pypi.org/project/cognitive-complexity/), also available as a [Flake8 plugin](https://pypi.org/project/flake8-cognitive-complexity/), further aids in assessing how humans perceive and interpret code, encompassing factors like decision points and recursive patterns.
+**Code Complexity**: Metrics like [McCabe](https://pypi.org/project/mccabe/), [Radon](https://pypi.org/project/radon/), [Xenon](https://pypi.org/project/xenon/), and [Lizard](https://pypi.org/project/lizard/) help evaluate the complexity of code. Lizard, in particular, is an efficient tool, capable of identifying highly complex code sections. It's considered helpful because if Lizard deems code complex, it likely needs simplification or better structuring. [Cognitive Complexity](https://pypi.org/project/cognitive-complexity/), also available as a [Flake8 plugin](https://pypi.org/project/flake8-cognitive-complexity/), further aids in assessing how humans perceive and interpret code, encompassing factors like decision points and recursive patterns.
 
 These measures are essential for monitoring and understanding aspects of the codebase that might need improvement. However, it's important not to merely aim for high numbers or low complexity scores. Rather, they should act as guiding posts in the pursuit of maintainable, readable, and efficient code. These metrics help identify areas that might benefit from refactoring, thereby contributing to a more organized, maintainable, and scalable codebase. The focus remains on understanding these metrics to make informed decisions for better code quality rather than solely targeting certain percentages.
 
@@ -119,19 +119,24 @@ These measures are essential for monitoring and understanding aspects of the cod
 
 The pursuit of a hyper-modern codebase involves ensuring type correctness, an area where Mypy serves as an invaluable tool. Yet, implementing proper type annotations, especially in legacy code, can pose a significant challenge. Here's a more detailed expansion of the tools and methods to address this challenge:
 
-Mypy and Manual Annotation:
+**Mypy and Manual Annotation:**
+
 [Mypy](https://mypy-lang.org/) stands as an essential static type-checking tool. Its primary function is to verify the correctness of types in your codebase. However, manually annotating types in legacy code can be laborious and time-consuming.
 
-MonkeyType:
+**MonkeyType:**
+
 To alleviate the burden of manual annotation, [MonkeyType](https://github.com/Instagram/MonkeyType) offers a clever solution. It dynamically observes the types entering and leaving functions during code execution. Based on this observation, it generates a preliminary draft of type annotations. This significantly reduces the effort needed to add type hints to legacy code.
 
-Pyre, PyRight and PyType:
+**Pyre, PyRight and PyType:**
+
 [Pyre](https://pyre-check.org/) from Meta, [pyright](https://microsoft.github.io/pyright/) from Microsoft and [PyType](https://google.github.io/pytype/) from Google provide additional assistance. They can 'infer' types based on code flow and existing types within the code. 
 
-infer-types CLI Tool:
+**infer-types:**
+
 The [infer-types](https://github.com/orsinium-labs/infer-types#infer-types) CLI tool is another beneficial asset. This tool automatically inserts initial annotations, acting as a useful starting point for adding type hints to the codebase.
 
-Type-Checking at Runtime with Typeguard:
+**Type-Checking at Runtime with Typeguard:**
+
 [Typeguard](https://typeguard.readthedocs.io/) enables runtime type checking in a development environment. It is extremely helpful in ensuring that correct types are being passed around during testing, even if you do not want to activate strict runtime typechecking in your production environment.
 
 These tools and methods collectively aid in the process of introducing type annotations, especially in the context of legacy code. They offer a spectrum of options for reducing the manual overhead and ensuring type correctness, enabling developers to gradually upgrade and modernize the codebase with better type safety without significantly disrupting existing operations.
