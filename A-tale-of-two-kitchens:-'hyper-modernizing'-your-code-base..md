@@ -88,7 +88,15 @@ A more modern alternative for `flake8` is [Ruff](https://docs.astral.sh/ruff/): 
 
 ## Security
 
-Automated security scanning tools are out there as well. Bugbear is not a security tool, but it allows you to fix common mistakes, such as passing a list as the default value for a parameter, and alerts you if you should not do that. Bandit is a security scanner focused on security, such as SQL injection and cross-site scripting exploits. Safety and Dependabot scan your dependencies, to see if they are up to date or have any security issues.
+In the landscape of hypermodern Python, security is paramount. An array of automated security scanning tools exists to fortify code against vulnerabilities. While some tools primarily focus on securing the code, others offer insights into common errors and potential risks.
+
+Bugbear is not specifically a security tool but serves as an effective guard against common coding errors and pitfalls. It pinpoints and rectifies frequent mistakes like setting a list as a default value for a parameter and cautions against such practices, enhancing code robustness.
+
+On the other hand, Bandit is a dedicated security scanner designed to target critical security concerns such as SQL injection and cross-site scripting exploits. It meticulously scrutinizes the codebase to identify and alert developers about possible security breaches or vulnerabilities, thus fortifying the code against potential exploitation.
+
+Safety and Dependabot complement these security tools by focusing on external dependencies. Safety takes charge of examining your dependencies, ensuring they are up-to-date and free from any known vulnerabilities. Dependabot works similarly, scanning dependencies, verifying if they're current and assessing them for potential security flaws. This function is crucial as weaknesses in external dependencies can compromise the security of the entire codebase.
+
+Together, these tools form a comprehensive security net that not only secures the code directly but also safeguards against potential risks from external dependencies, ensuring the development of secure, reliable, and robust Python code within the hypermodern framework.
 
 ## You improve what you measure
 
@@ -178,9 +186,13 @@ The ultimate goal is to bolster testing by moving beyond traditional practices a
 
 `SchemaThesis` offers a user-friendly and efficient way to test web APIs by utilizing predefined specifications and automatically generating test scenarios and data. This approach ensures adherence to the specified schema, allowing for robust and comprehensive testing without requiring an extensive coding background.
 
+## Quis custodiet ipsos custodes?
+  
+### lack of faith
+
 "Who watches the watchmen?" is a question that resonates in many contexts, and in the realm of testing code, the reliability of your tests is a critical concern. Test coverage, often seen as the gold standard, isn't a guarantee of thoroughness. That's where mutation testing tools like Mutmut come into play.
 
-Mutmut introduces a clever approach to scrutinizing your tests. It evaluates the effectiveness of your test suite by slightly altering the code after the tests have been written. If a test fails after a minor change, that's a good sign; it means the test is robust enough to catch those changes. But if the test passes even after the code change, it indicates that the test isn't effectively detecting that alteration – this is what Mutmut terms a "surviving mutant."
+[Mutmut](https://mutmut.readthedocs.io/) introduces a clever approach to scrutinizing your tests. It evaluates the effectiveness of your test suite by slightly altering the code after the tests have been written. If a test fails after a minor change, that's a good sign; it means the test is robust enough to catch those changes. But if the test passes even after the code change, it indicates that the test isn't effectively detecting that alteration – this is what Mutmut terms a "surviving mutant."
 
 While it's a powerful tool for enhancing test quality, mutation testing like Mutmut comes with a caveat: it can significantly extend the duration of your testing process. The exhaustive nature of this tool means that comprehensive testing might take a long time. Consequently, it's crucial to be selective about what you test with Mutmut to keep the testing duration manageable. Focusing on the core business logic or key functionalities is an effective strategy to use Mutmut without significantly extending the test execution time.
 
@@ -188,38 +200,50 @@ By selectively targeting specific areas of code or the most crucial functions, y
 
 ## Upgrades
 
-Upgrades on a regular basis are made easy with PyUpgrade, which ensures your Python syntax is up-to-date.
-There are also tools for specific frameworks, such as Django-Upgrade and Django-Codemod, which can convert Django from version 1.11 up to 4.0.
-If you're working with Django, these tools can be helpful in making the necessary changes. Alternatively, you can create your own code modifications tool using LibCST (CST stands for Contract Concrete Syntax Tree)
+Staying current with the latest Python versions and framework updates is crucial for maintaining code health, security and functionality. To streamline these updates, tools like PyUpgrade are invaluable. PyUpgrade is designed to effortlessly manage Python syntax updates, ensuring that the code remains aligned with the latest Python standards.
+
+For those working with Django, specific tools like Django-Upgrade and Django-Codemod offer essential support. These dedicated tools aid in the seamless transition of Django code from earlier versions to the most recent one. They automate the process of converting legacy Django code to adapt to the latest version's syntax and conventions.
+
+Should a more tailored modification tool be necessary, developers can utilize LibCST (Concrete Syntax Tree) to craft their own code transformation tool. LibCST offers a flexible approach, enabling users to build custom tools aligned with their unique requirements, allowing for modifications in code structure or style.
+
+These tools collectively facilitate the efficient and timely upgrading of Python codebases, allowing for smoother transitions to new language features, the latest syntax standards, and ensuring compatibility with the most recent frameworks and libraries. This keeps the codebase relevant and optimally aligned with the current Python ecosystem.
 
 ### Refactoring as a Service.
 
-Sourcery is one of the sponsors at this event and is a great tool for small refactorings. Sonar Cloud is also in the same space and can be found downstairs.
-For test coverage, Coverage.io is a great software that can highlight pull requests and show what is covered and what is not.
+Refactoring is a vital aspect of maintaining code health and quality. Sourcery is a fantastic tool that helps with small-scale refactorings by automatically suggesting and implementing code improvements. It offers an automated approach to identify and carry out minor code alterations that can enhance readability, reduce duplication, or improve overall code structure.
+
+On the other hand, SonarCloud is a comprehensive code analysis service designed to identify and rectify issues related to code quality, security, and maintainability. It continuously scans and analyzes code repositories, ensuring adherence to coding standards, finding potential bugs, and offering comprehensive insights into code health. This platform flags problematic areas in the code, allowing developers to refactor and improve code quality effectively.
+
+Both Sourcery and SonarCloud serve as powerful assistants in enhancing code quality and readability. Sourcery focuses on specific, smaller-scale refactoring tasks, while SonarCloud provides a broader perspective by analyzing codebases for overall health, security, and maintainability, guiding developers in making comprehensive improvements across their projects.
 
 ## Refactoring
 
-Real refactoring is about creating code that is maintainable, extensible, and modular.
-It involves finding patterns in the code to avoid repetition.
-This is done by following certain principles such as the Don't Repeat Yourself (DRY) principle, the SOLID principles (Single Responsibility, Open-Closed, Liskov Substitution, Interface Segregation, Dependency Inversion) and the CUPID principles (from the lightning talk "Why Every Single SOLID Principle is Wrong").
-These principles are not laws, but rather guidelines to help create better code.
-
 When refactoring code, it is important to remember that "perfect is the opposite of done". Refactoring is an iterative process, and there may be times where code is not perfect, but is still useful and can be improved upon over time.
+
+Refactoring is about refining code to be maintainable, extensible, and modular by recognizing patterns and reducing redundancy. It involves adhering to principles like the SOLID principles:
+
+1. **S**ingle Responsibility Principle: Each module/class should have a single responsibility.
+2. **O**pen-Closed Principle: Classes/modules should be open for extension but closed for modification.
+3. **L**iskov Substitution Principle: Subtypes should be replaceable with their base types without altering the program's correctness.
+4. **I**nterface Segregation Principle: Many client-specific interfaces are better than a single general-purpose interface.
+5. **D**ependency Inversion Principle: Depend on abstractions, not on concrete implementations.
+
+The CUPID principles (from the lightning talk ["Why Every Single SOLID Principle is Wrong"](https://dannorth.net/cupid-the-back-story/) take a descriptive rather than a prescriptive approach.
+
+The five CUPID properties are:
+
+- [**C**omposable](https://dannorth.net/cupid-for-joyful-coding/#composable): plays well with others
+- [**U**nix philosophy](https://dannorth.net/cupid-for-joyful-coding/#unix-philosophy): does one thing well
+- [**P**redictable](https://dannorth.net/cupid-for-joyful-coding/#predictable): does what you expect
+- [**I**diomatic](https://dannorth.net/cupid-for-joyful-coding/#idiomatic): feels natural
+- [**D**omain-based](https://dannorth.net/cupid-for-joyful-coding/#domain-based): the solution domain models the problem domain in language and structure
+
+
+These principles guide better code creation, emphasizing maintainability and extensibility over perfection. They're guidelines rather than hard rules, not natural laws like *Isaac Newtons* **Principia**.  
+
+In refactoring, remember that perfection can impede progress and  "perfect is the opposite of done". Refactoring is an iterative process that leads to better code incrementally. Code doesn’t need to be perfect but useful. The goal is maintainability and improvement over time rather than perfection at once. 
 It is important to focus on creating code that is maintainable and extensible, rather than striving for perfection.
+
 
 ## Take Away
 
-In summary, we discussed Hyper Modern Python, why we should strive to make our code as Hyper Modern as possible, and some tips and tricks for modernizing legacy code.
-We also touched on refactoring in general.
-Ultimately, the takeaway is that "done is better than perfect" - even for talks!
-Thank you for listening.
-
-## Questions
-
-Q: If I have the worst legacy code base you've ever seen, what's one first step I can sell?
-
-A: The first thing I would do is enforce an import order. This is usually a no-brainer and nobody will want to die on that hill or argue too much about it. Additionally, I would introduce a pre-commit hook so any time a change is committed, it will be checked and corrected.
-
-## Notes
-
-GPT interprets the acronym CUPID as (Composability, Uniformity, Predictability, Idempotence, Discoverability)
