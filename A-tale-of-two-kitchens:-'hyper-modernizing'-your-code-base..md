@@ -266,6 +266,8 @@ While most of my 'hypermodernizing' was done on proprietary code, there is a goo
 
 [Tools](https://github.com/cleder/talks#tools)
 
+The list of tools mentioned in this article is far from exhaustive, you will find more on the awsome 🕶️ lists
+
 - [Awesome Python Code Formatters](https://github.com/life4/awesome-python-code-formatters)
 - [Awesome Flake8 Extensions](https://github.com/DmytroLitvinov/awesome-flake8-extensions)
 - [Awesome Python Typing](https://github.com/typeddjango/awesome-python-typing)
