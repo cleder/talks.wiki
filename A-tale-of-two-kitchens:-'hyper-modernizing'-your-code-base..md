@@ -111,6 +111,8 @@ In the realm of codebase modernization, certain metrics can guide the process:
 
 **Code Complexity**: Metrics like [McCabe](https://pypi.org/project/mccabe/), [Radon](https://pypi.org/project/radon/), [Xenon](https://pypi.org/project/xenon/), and [Lizard](https://pypi.org/project/lizard/) help evaluate the complexity of code. Lizard, in particular, is an efficient tool, capable of identifying highly complex code sections. It's considered helpful because if Lizard deems code complex, it likely needs simplification or better structuring. [Cognitive Complexity](https://pypi.org/project/cognitive-complexity/), also available as a [Flake8 plugin](https://pypi.org/project/flake8-cognitive-complexity/), further aids in assessing how humans perceive and interpret code, encompassing factors like decision points and recursive patterns.
 
+**Lack of Cohhesion in Methods, [LCOM4](https://pypi.org/project/lcom/)** measures the relationship between methods within a class. It quantifies how much these methods are interdependent or independent from each other. This helps assess the class's cohesion, determining if methods are tightly or loosely coupled within a class, influencing code maintainability and aiding in targeted refactoring efforts for improved code quality.
+
 These measures are essential for monitoring and understanding aspects of the codebase that might need improvement. However, it's important not to merely aim for high numbers or low complexity scores. Rather, they should act as guiding posts in the pursuit of maintainable, readable, and efficient code. These metrics help identify areas that might benefit from refactoring, thereby contributing to a more organized, maintainable, and scalable codebase. The focus remains on understanding these metrics to make informed decisions for better code quality rather than solely targeting certain percentages.
 
 [![hygrometer](https://imgs.xkcd.com/comics/hygrometer.png)](https://xkcd.com/2060/)
@@ -145,8 +147,6 @@ These tools and methods collectively aid in the process of introducing type anno
 
 ![I have a very particular set of skills](https://github.com/cleder/ep2022/blob/main/specific-skills.jpg?raw=true)
 
-
-### Property-Based Testing with Hypothesis
 
 When adopting a hyper-modern approach, it's crucial to revamp and improve the testing ecosystem. Consider the following key aspects:
 
@@ -204,27 +204,29 @@ By selectively targeting specific areas of code or the most crucial functions, y
 
 ## Upgrades
 
-Staying current with the latest Python versions and framework updates is crucial for maintaining code health, security and functionality. To streamline these updates, tools like PyUpgrade are invaluable. PyUpgrade is designed to effortlessly manage Python syntax updates, ensuring that the code remains aligned with the latest Python standards.
+Staying current with the latest Python versions and framework updates is crucial for maintaining code health, security and functionality. To streamline these updates, tools like [PyUpgrade](https://github.com/asottile/pyupgrade) and Ruff are invaluable. PyUpgrade is designed to effortlessly manage Python syntax updates, ensuring that the code remains aligned with the latest Python standards.
 
-For those working with Django, specific tools like Django-Upgrade and Django-Codemod offer essential support. These dedicated tools aid in the seamless transition of Django code from earlier versions to the most recent one. They automate the process of converting legacy Django code to adapt to the latest version's syntax and conventions.
+For those working with Django, specific tools like [Django-Upgrade](https://github.com/adamchainz/django-upgrade) and [Django-Codemod](https://github.com/browniebroke/django-codemod) offer essential support. These dedicated tools aid in the seamless transition of Django code from earlier versions to the most recent one. They automate the process of converting legacy Django code to adapt to the latest version's syntax and conventions.
 
-Should a more tailored modification tool be necessary, developers can utilize LibCST (Concrete Syntax Tree) to craft their own code transformation tool. LibCST offers a flexible approach, enabling users to build custom tools aligned with their unique requirements, allowing for modifications in code structure or style.
+Should a more tailored modification tool be necessary, developers can utilize [LibCST](https://github.com/Instagram/LibCST) (Concrete Syntax Tree) to craft their own code transformation tool. LibCST offers a flexible approach, enabling users to build custom tools aligned with their unique requirements, allowing for modifications in code structure or style.
 
 These tools collectively facilitate the efficient and timely upgrading of Python codebases, allowing for smoother transitions to new language features, the latest syntax standards, and ensuring compatibility with the most recent frameworks and libraries. This keeps the codebase relevant and optimally aligned with the current Python ecosystem.
 
 ### Refactoring as a Service.
 
-Refactoring is a vital aspect of maintaining code health and quality. Sourcery is a fantastic tool that helps with small-scale refactorings by automatically suggesting and implementing code improvements. It offers an automated approach to identify and carry out minor code alterations that can enhance readability, reduce duplication, or improve overall code structure.
+Refactoring is a vital aspect of maintaining code health and quality. [Sourcery](https://sourcery.ai/) is a fantastic tool that helps with small-scale refactorings by automatically suggesting and implementing code improvements. It offers an automated approach to identify and carry out minor code alterations that can enhance readability, reduce duplication, or improve overall code structure.
 
-On the other hand, SonarCloud is a comprehensive code analysis service designed to identify and rectify issues related to code quality, security, and maintainability. It continuously scans and analyzes code repositories, ensuring adherence to coding standards, finding potential bugs, and offering comprehensive insights into code health. This platform flags problematic areas in the code, allowing developers to refactor and improve code quality effectively.
+On the other hand, [SonarCloud](https://www.sonarsource.com/) is a comprehensive code analysis service designed to identify and rectify issues related to code quality, security, and maintainability. It continuously scans and analyzes code repositories, ensuring adherence to coding standards, finding potential bugs, and offering comprehensive insights into code health. This platform flags problematic areas in the code, allowing developers to refactor and improve code quality effectively.
 
-Both Sourcery and SonarCloud serve as powerful assistants in enhancing code quality and readability. Sourcery focuses on specific, smaller-scale refactoring tasks, while SonarCloud provides a broader perspective by analyzing codebases for overall health, security, and maintainability, guiding developers in making comprehensive improvements across their projects.
+[CodeScene](https://codescene.com/) is another tool to manage technical debt. It helps you to identify the most critical areas and plan goals to reduce technical debt in each hotspot.
+
+Sourcery SonarCloud and CodeScene serve as powerful assistants in enhancing code quality and readability. Sourcery focuses on specific, smaller-scale refactoring tasks, while SonarCloud provides a broader perspective by analyzing codebases for overall health, security, and maintainability, guiding developers in making comprehensive improvements across their projects.
 
 ## Refactoring
 
 When refactoring code, it is important to remember that "perfect is the opposite of done". Refactoring is an iterative process, and there may be times where code is not perfect, but is still useful and can be improved upon over time.
 
-Refactoring is about refining code to be maintainable, extensible, and modular by recognizing patterns and reducing redundancy. It involves adhering to principles like the SOLID principles:
+Refactoring is about refining code to be maintainable, extensible, and modular by recognizing patterns and reducing redundancy. It involves adhering to principles like the [SOLID](https://en.wikipedia.org/wiki/SOLID) principles:
 
 1. **S**ingle Responsibility Principle: Each module/class should have a single responsibility.
 2. **O**pen-Closed Principle: Classes/modules should be open for extension but closed for modification.
