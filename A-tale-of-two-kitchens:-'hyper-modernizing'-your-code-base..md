@@ -92,7 +92,7 @@ In the landscape of hypermodern Python, security is paramount. An array of autom
 
 [Bugbear](https://github.com/PyCQA/flake8-bugbear) is not specifically a security tool but serves as an effective guard against common coding errors and pitfalls. It pinpoints and rectifies frequent mistakes like setting a list as a default value for a parameter and cautions against such practices, enhancing code robustness.
 
-On the other hand, [Bandit](https://github.com/PyCQA/bandit) is a dedicated security scanner designed to target critical security concerns such as SQL injection and cross-site scripting exploits. It meticulously scrutinizes the codebase to identify and alert developers about possible security breaches or vulnerabilities, thus fortifying the code against potential exploitation.
+[Bandit](https://github.com/PyCQA/bandit) is a dedicated security scanner designed to target critical security concerns such as SQL injection and cross-site scripting exploits. It meticulously scrutinizes the codebase to identify and alert developers about possible security breaches or vulnerabilities, thus fortifying the code against potential exploitation.
 
 [Safety](https://github.com/pyupio/safety) and [Dependabot](https://github.com/dependabot) complement these security tools by focusing on external dependencies. Safety takes charge of examining your dependencies, ensuring they are up-to-date and free from any known vulnerabilities. Dependabot works similarly, scanning dependencies, verifying if they're current and assessing them for potential security flaws. This function is crucial as weaknesses in external dependencies can compromise the security of the entire codebase.
 
@@ -287,6 +287,6 @@ The list of tools mentioned in this article is far from exhaustive, you will fin
 ## EuroPython 2022, PyCon Ireland Dublin 2022, Limerick 2023 Presentations
 
 [Slides](https://github.com/cleder/talks#slides)
-[A Tale of Two Kitchens](https://github.com/cleder/ep2022/blob/main/slides.pdf) Hypermodernizing Your Codebase.
+[A Tale of Two Kitchens](https://github.com/cleder/talks/blob/main/pycon-limerick-2023.pdf) Hypermodernizing Your Codebase.
 
 [EuroPython 2022 Recording](https://youtu.be/uwmQgCrCh2s)
