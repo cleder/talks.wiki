@@ -12,6 +12,7 @@ There are a number of tools to convert legacy package information into this form
  ### links
 
 - [Authoring a Modern Python Package](https://medium.com/@noexec/creating-and-publishing-a-modern-python-package-e0b5bce9461d)
+- [ Moshe Zadka: pyproject.toml, packaging, and you](https://youtu.be/UOdMnlQRRCk)
 
 ### stuff that did not work
 
