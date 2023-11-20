@@ -7,16 +7,10 @@ What _has_ emerged as the preferred way to store packaging information is the `p
 Using `pyproject.toml` over `setup.py` has become a preferred choice for several reasons:
 
 1. **Consistent Configuration:** `pyproject.toml` is part of the [PEP 518](https://peps.python.org/pep-0518/) and [PEP 517](https://peps.python.org/pep-0517/) specifications, offering a standardized and consistent way to declare build configurations and dependencies.
-
-2. **Separation of Concerns:** `pyproject.toml` is primarily focused on build configurations, while `setup.py` traditionally handles both package metadata and build configurations. The separation of concerns makes the code organization cleaner.
-
-3. **PEP 518 Support:** `pyproject.toml` supports PEP 518, allowing the declaration of build system requirements, enabling better compatibility with modern build tools and providing more flexibility in the build process.
-
-4. **Modern Tooling:** Some modern Python tools rely on `pyproject.toml` for project configuration. Adopting `pyproject.toml` aligns with these tools and facilitates a smoother integration with them.
-
-5. **Readability and Maintainability:** The `pyproject.toml` format is often considered more readable and straightforward than the Python code used in `setup.py`. This can contribute to better maintainability, especially for more complex projects.
-
-6. **Standardization:** As Python packaging evolves, `pyproject.toml` is becoming the de facto standard for configuration, supported by tools like `pip` and build systems like `flit` and `poetry`.
+2. **PEP 518 Support:** `pyproject.toml` supports PEP 518, allowing the declaration of build system requirements, enabling better compatibility with modern build tools and providing more flexibility in the build process.
+3. **Modern Tooling:** Some modern Python tools rely on `pyproject.toml` for project configuration. Adopting `pyproject.toml` aligns with these tools and facilitates a smoother integration with them.
+4. **Readability and Maintainability:** The `pyproject.toml` format is often considered more readable and straightforward than the Python code used in `setup.py`. This can contribute to better maintainability, especially for more complex projects.
+5. **Standardization:** As Python packaging evolves, `pyproject.toml` is becoming the de facto standard for configuration, supported by tools like `pip` and build systems like `flit` and `poetry`.
 
 The adoption of `pyproject.toml` aligns with modern best practices in the Python packaging ecosystem.
 
