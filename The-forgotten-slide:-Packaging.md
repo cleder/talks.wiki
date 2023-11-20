@@ -20,6 +20,8 @@ Using `pyproject.toml` over `setup.py` has become a preferred choice for several
 
 The adoption of `pyproject.toml` aligns with modern best practices in the Python packaging ecosystem.
 
+Converting a `setup.py` base package to a `pyproject.toml` based one turns out to be straightforward for most use cases.
+
 There are a number of tools to convert legacy package information into this format.
  - [setuptools-py2cfg](https://github.com/gvalkov/setuptools-py2cfg#setuptools-py2cfg) A script for converting `setup.py` to `setup.cfg`
  - [ini2toml](https://github.com/abravalheri/ini2toml#ini2toml) which automatically translates [.ini/.cfg](https://docs.python.org/3/library/configparser.html#supported-ini-file-structure) files into [TOML](https://toml.io/)
