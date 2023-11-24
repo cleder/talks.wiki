@@ -12,6 +12,9 @@
 
 
 ### Highlight the challenges and issues that had become evident.
+
+Hard to change and to add new features
+
 ### Explain how evolving technology and user needs influenced the decision.
 
 Kitchen-sink with dishes, it won't go away, it just gets more.
@@ -27,6 +30,7 @@ Kitchen-sink with dishes, it won't go away, it just gets more.
 ### Share the methods and tools you used to assess the existing codebase.
 
 Mypy turned out to be very useful, guiding the process and flagging up issues early.
+Also refactor and extend the tests.
 
 ### Discuss the process of identifying and addressing technical debt.
 ### Highlight specific code areas or patterns that required the most attention.
