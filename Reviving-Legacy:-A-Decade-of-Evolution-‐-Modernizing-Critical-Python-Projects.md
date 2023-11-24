@@ -11,6 +11,8 @@ Discuss the factors that led to the decision to modernize and refactor the proje
 Highlight the challenges and issues that had become evident.
 Explain how evolving technology and user needs influenced the decision.
 
+Kitchen-sink with dishes, it won't go away, it just gets more.
+
 ## Section 2: Planning and Strategy
 
 Describe the planning process, including defining project goals, objectives, and success criteria.
@@ -20,14 +22,23 @@ Discuss the technology stack, libraries, and tools chosen for the modernization.
 ## Section 3: Codebase Analysis and Cleanup
 
 Share the methods and tools you used to assess the existing codebase.
+
+Mypy turned out to be very useful, guiding the process and flagging up issues early.
+
 Discuss the process of identifying and addressing technical debt.
 Highlight specific code areas or patterns that required the most attention.
 
 ## Section 4: Refactoring and Improvements
 
+Sandy Metz: All the little things.
+
 Detail the specific refactoring techniques and practices used.
 Explain how you improved code readability, maintainability, and performance.
 Share any notable success stories or challenges faced during the refactoring process.
+
+False starts and premature optimizations.
+Merge now or merge never.
+
 
 ## Section 5: Testing and Quality Assurance
 
