@@ -12,11 +12,11 @@ The idea stems from an [article series](https://cjolowicz.github.io/posts/hyperm
 ## 'A tale of two kitchens'
 
 Imagine two Kitchens Kitchen 1 is messy:
-![A messy Kitchen, sink overflowing with unwashed dishes, dirty dishes with rests of food on the working surface next to the sink, dirty pots and pans partially blackened with dirt on the working surfaces and stove, scraps of food lying around.](https://github.com/cleder/ep2022/blob/main/messy-kitchen.jpg?raw=true)
+![A messy Kitchen, sink overflowing with unwashed dishes, dirty dishes with rests of food on the working surface next to the sink, dirty pots and pans partially blackened with dirt on the working surfaces and stove, scraps of food lying around.](https://github.com/cleder/talks/blob/main/images/messy-kitchen.jpg?raw=true)
 
 Kitchen 2 is clean and tidy:
 ![A tidy and clean kitchen, sparkling pots, utensils carefully stored away on hooks on the wall, cupboards with well organized utensils and spices, a pot boiling on the brushed stainless steel stove.
-](https://github.com/cleder/ep2022/blob/main/clean-kitchen.jpg?raw=true)
+](https://github.com/cleder/ep2022/blob/main/images/clean-kitchen.jpg?raw=true)
 
 Which kitchen do you think is better in terms of:
 
@@ -30,7 +30,7 @@ Which kitchen do you think is better in terms of:
 In a game of would you rather, kitchen one is the unanimous winner.
 
 But in reality some of us work in a kitchen that looks more like this:
-![A  blazing grease fire in a messy Kitchen with fire-damage, sink overflowing with unwashed dishes, dirty dishes with rests of food, mould growing on them, dirty, sooty, mouldy pots and pans on the working surfaces.](https://github.com/cleder/ep2022/blob/main/burning-kitchen.jpg?raw=true)
+![A  blazing grease fire in a messy Kitchen with fire-damage, sink overflowing with unwashed dishes, dirty dishes with rests of food, mould growing on them, dirty, sooty, mouldy pots and pans on the working surfaces.](https://github.com/cleder/talks/blob/main/images/burning-kitchen.jpg?raw=true)
 
 ## Why do we want to clean up our code base and make it hyper modern?
 
@@ -54,7 +54,7 @@ Improvements over time are the result of incremental progress rather than a huge
 
 While you could enforce cleaner code manually with with documents like styleguides, it is much easier to outsource these tasks to automated tools.
 
-![Never send a human to do a machines job](https://github.com/cleder/ep2022/blob/main/never-send-a-human.jpg?raw=true)
+![Never send a human to do a machines job](https://github.com/cleder/talks/blob/main/images/never-send-a-human.jpg?raw=true)
 
 To hypermodernize your code, it's essential to maintain high coding standards and ensure that your codebase adheres to those standards consistently. There are several strategies for achieving this:
 
@@ -145,7 +145,7 @@ These tools and methods collectively aid in the process of introducing type anno
 
 ## Tests
 
-![I have a very particular set of skills](https://github.com/cleder/ep2022/blob/main/specific-skills.jpg?raw=true)
+![I have a very particular set of skills](https://github.com/cleder/talks/blob/main/images/specific-skills.jpg?raw=true)
 
 
 When adopting a hyper-modern approach, it's crucial to revamp and improve the testing ecosystem. Consider the following key aspects:
