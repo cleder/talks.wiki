@@ -93,5 +93,5 @@ Adjust and tweak the settings as outlined in the [user guide](https://packaging.
 
 I also checked some other tools, with less success
 
-- [pyproject-fmt](https://github.com/tox-dev/pyproject-fmt#pyproject-fmt) to apply a consistent format to `pyproject.toml` files, has strong oppionions that clash with `pyprojectsort`. You have to choose one or
-- [req2toml](https://github.com/benbenbang/req2toml) converts `requirements.txt` to pyproject.toml
+- [pyproject-fmt](https://github.com/tox-dev/pyproject-fmt#pyproject-fmt) to apply a consistent format to `pyproject.toml` files, has strong oppionions that clash with `pyprojectsort`. You have to choose one or the other.
+- [req2toml](https://github.com/benbenbang/req2toml) converts `requirements.txt` to pyproject.toml, but seems to be dependent on `poetry`.
