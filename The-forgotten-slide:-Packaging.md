@@ -1,5 +1,7 @@
 # 'Hypermodernize' your Python Package 
 
+Convert your legacy 'setup.py' into a modern 'pyproject.toml' 
+
 In the original [Hypermodern Python Blogpost](https://cjolowicz.github.io/posts/hypermodern-python-01-setup/#setting-up-a-python-project-using-poetry), Poetry was recommended as the preferred tool.
 There are quite a lot of packaging tools out there which I do not want to go into in depth, instead I recommend Anna-Lena Popkes [An unbiased evaluation of environment management and packaging tools](https://alpopkes.com/posts/python/packaging_tools/).
 What _has_ emerged as the preferred way to store packaging information is the [`pyproject.toml`](https://packaging.python.org/en/latest/specifications/pyproject-toml/#pyproject-toml-spec) file.
