@@ -23,6 +23,45 @@ There are a number of tools to convert legacy package information into this form
  - [pyprojectsort](https://github.com/kieran-ryan/pyprojectsort#pyprojectsort) enforces consistent formatting of pyproject.toml files, reducing merge request conflicts and saving time otherwise spent on manual formatting.   
  - [pyroma](https://github.com/regebro/pyroma) Rate your Python packages package friendliness.
 
+## Example
+
+Install the required packages
+
+```console
+pip install setuptools-py2cfg ini2toml[full]
+```
+
+or if you get an error `no matches found: ini2toml[full]`
+
+
+```console
+pip install setuptools-py2cfg ini2toml configupdater tomlkit
+```
+
+Create a temporary `cfg` file
+
+```console
+setuptools-py2cfg > tmp.cfg
+```
+
+and convert it into a `toml` file:
+
+```console
+ini2toml --output-file=tmp.toml --profile=setup.cfg tmp.cfg
+```
+
+Apart from the profile `setup.cfg` `ini2toml` also supports
+
+ - `.coveragerc`: convert settings to 'pyproject.toml' equivalent.
+ - `.isort.cfg`: convert settings to 'pyproject.toml' equivalent.
+ - `mypy.ini`: convert settings to 'pyproject.toml' equivalent.
+ - `pytest.ini`: convert settings to 'pyproject.toml' ('ini_options' table).
+
+
+
+
+
+
  ### links
 
 - [Authoring a Modern Python Package](https://medium.com/@noexec/creating-and-publishing-a-modern-python-package-e0b5bce9461d)
