@@ -103,6 +103,8 @@ Together, these tools form a comprehensive security net that not only secures th
 > “When a measure becomes a target, it ceases to be a good measure.”
 > -- Goodhart's Law
 
+[![Goodhart's Law](https://imgs.xkcd.com/comics/goodharts_law.png)](https://xkcd.com/2899/)
+
 The adage "You improve what you measure" underscores the significance of tracking metrics for improvement. This principle is intertwined with Goodhart's Law, stating that when a measure becomes the sole focus or goal, it loses its value as an effective metric.
 
 In the realm of codebase modernization, certain metrics can guide the process:
