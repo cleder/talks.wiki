@@ -2,6 +2,8 @@ Publishing Python packages used to be a daunting task, but not any more. Even be
 
 ## How to Publish Your Python Package with Trusted Publishing
 
+I will introduce a workflow that will publish your package to TestPyPi when a tag is created, or to PyPi when you merge to the `main` branch.
+
 ### Prepare Your Package for Publishing
 
 Ensure your Python package follows PyPI’s packaging guidelines. At a minimum, you’ll need:
@@ -93,24 +95,26 @@ In the last step, we will upload the package to PyPI when a pull request is merg
 
 ### Configure GitHub Environments
 
-Setup branch protection rules, by navigating to Settings -> Branches and create a tag ruleset `test-publish`.
+To ensure that only specific tags trigger the publishing workflow and maintain control over your release process.
+Create a new environment `test-release` by navigating to Settings -> Environments in your GitHub repository.
+
+Set up the environment and add a deployment tag rule.
+
 
 Configure the target tags.
 
-The pattern `[0-9]*.[0-9]*.[0-9]*`will restrict this rule to tags that resemble a version number like `1.2.3b4` and ensures that arbitrary tags like `bugfix-567` will not fall under this rule.
+The pattern `[0-9]*.[0-9]*.[0-9]*` matches semantic versioning tags such as `1.2.3`, `0.1.0`, or `2.5.1b3`, but it excludes arbitrary tags like `bugfix-567` or `feature-update`.
 
+Repeat this for the `release` environment to protect the `main` branch 
 
-
-
-Create a new environment `test-release` by navigating to Settings -> Environments in your GitHub repository.
 
 
 
 ### Set Up a PyPI Project and Link Your GitHub Repository
-Create an account on [PyPI](https://pypi.org/) if you don’t have one.
-Create a new project for your package on PyPI.
-Navigate to Manage Projects > Your Project > Settings > Trusted Publishing.
-Link your GitHub repository to the PyPI project by providing its name.
+
+Create an account on [PyPI](https://test.pypi.org/) if you don’t have one.
+Navigate to your account, [Publishing](https://test.pypi.org/manage/account/publishing/) and add a new pending publisher.
+Link your GitHub repository to the PyPI project by providing its name, your GitHub username, the repository name, the workflow name (`test-build-publish.yml`) and the environment name (`test-release`).
 
 
 ## Summary
