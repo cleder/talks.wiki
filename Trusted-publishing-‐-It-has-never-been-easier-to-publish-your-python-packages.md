@@ -100,13 +100,27 @@ Create a new environment `test-release` by navigating to Settings -> Environment
 
 Set up the environment and add a deployment tag rule.
 
+![Add a new environment](https://github.com/cleder/talks/blob/main/images/pypi-publish/github-environments.png)
+
+![Create test environment](https://github.com/cleder/talks/blob/main/images/pypi-publish/github-environment-test-release.png)
+
+Limit which branches and tags can deploy to this environment based on rules or naming patterns.
+
+![Add deployment tag rule](https://github.com/cleder/talks/blob/main/images/pypi-publish/github-environment--add-tag-ruleset-target-pattern.png)
+
+Limit which branches and tags can deploy to this environment based on naming patterns.
+
+![Add target tags](https://github.com/cleder/talks/blob/main/images/pypi-publish/github-environment--tag-ruleset-target.png)
 
 Configure the target tags.
 
+![Configure target tags](https://github.com/cleder/talks/blob/main/images/pypi-publish/github-environment--add-deployment-tag-pattern.png)
+
 The pattern `[0-9]*.[0-9]*.[0-9]*` matches semantic versioning tags such as `1.2.3`, `0.1.0`, or `2.5.1b3`, but it excludes arbitrary tags like `bugfix-567` or `feature-update`.
 
-Repeat this for the `release` environment to protect the `main` branch 
+Repeat this for the `release` environment to protect the `main` branch in the same way for the `release` environment, but this time targeting the `main` branch.
 
+![Configure target branch](https://github.com/cleder/talks/blob/main/images/pypi-publish/github-environment--add-deployment-branch-pattern.png)
 
 
 
@@ -116,6 +130,9 @@ Create an account on [TestPyPI](https://test.pypi.org/) if you don’t have one.
 Navigate to your account, [Publishing](https://test.pypi.org/manage/account/publishing/) and add a new pending publisher.
 Link your GitHub repository to the PyPI project by providing its name, your GitHub username, the repository name, the workflow name (`test-build-publish.yml`) and the environment name (`test-release`).
 
+![Configure PyPI trusted publisher](https://github.com/cleder/talks/blob/main/images/pypi-publish/test-pypi-publishing.png)
+
+Repeat the above on PyPI with the environment name set to `release`.
 
 ### Test the Workflow
 
