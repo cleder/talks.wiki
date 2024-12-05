@@ -93,6 +93,15 @@ In the last step, we will upload the package to PyPI when a pull request is merg
 
 ### Configure GitHub Environments
 
+Setup branch protection rules, by navigating to Settings -> Branches and create a tag ruleset `test-publish`.
+
+Configure the target tags.
+
+The pattern `[0-9]*.[0-9]*.[0-9]*`will restrict this rule to tags that resemble a version number like `1.2.3b4` and ensures that arbitrary tags like `bugfix-567` will not fall under this rule.
+
+
+
+
 Create a new environment `test-release` by navigating to Settings -> Environments in your GitHub repository.
 
 
