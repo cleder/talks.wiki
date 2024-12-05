@@ -2,7 +2,7 @@ Publishing Python packages used to be a daunting task, but not any more. Even be
 
 ## How to Publish Your Python Package with Trusted Publishing
 
-I will introduce a workflow that will publish your package to TestPyPi when a tag is created, or to PyPi when you merge to the `main` branch.
+I will introduce a workflow that will publish your package to TestPyPi when a tag is created (on the `development` branch), or to PyPi when you merge to the `main` branch.
 
 ### Prepare Your Package for Publishing
 
@@ -112,14 +112,18 @@ Repeat this for the `release` environment to protect the `main` branch
 
 ### Set Up a PyPI Project and Link Your GitHub Repository
 
-Create an account on [PyPI](https://test.pypi.org/) if you don’t have one.
+Create an account on [TestPyPI](https://test.pypi.org/) if you don’t have one.
 Navigate to your account, [Publishing](https://test.pypi.org/manage/account/publishing/) and add a new pending publisher.
 Link your GitHub repository to the PyPI project by providing its name, your GitHub username, the repository name, the workflow name (`test-build-publish.yml`) and the environment name (`test-release`).
 
+
+### Test the Workflow
+
+Now whenever you create a tag on your development branch, it will trigger a release to be uploaded to TestPyPI and merging the development branch into main will upload a release to PyPI.
 
 ## Summary
 
 If you've been holding back on sharing your work, now is the perfect time to try trusted publishing.
 
-[Introducing 'Trusted Publishers'](https://blog.pypi.org/posts/2023-04-20-introducing-trusted-publishers/) The Python Package Index Blog highlights a more secure publishing method that does not require long-lived passwords or API tokens to be shared with external systems.
-[Publishing to PyPI with a Trusted Publisher](https://docs.pypi.org/trusted-publishers/) The official PyPI documentation to get started with using trusted publishers on PyPI,
+- [Introducing 'Trusted Publishers'](https://blog.pypi.org/posts/2023-04-20-introducing-trusted-publishers/) The Python Package Index Blog highlights a more secure publishing method that does not require long-lived passwords or API tokens to be shared with external systems
+- [Publishing to PyPI with a Trusted Publisher](https://docs.pypi.org/trusted-publishers/) The official PyPI documentation to get started with using trusted publishers on PyPI,
