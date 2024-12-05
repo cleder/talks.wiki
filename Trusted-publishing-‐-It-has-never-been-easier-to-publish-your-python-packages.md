@@ -138,9 +138,14 @@ Repeat the above on PyPI with the environment name set to `release`.
 
 Now whenever you create a tag on your development branch, it will trigger a release to be uploaded to TestPyPI and merging the development branch into main will upload a release to PyPI.
 
+## What Wasn't Covered
+While this guide provides an introduction to trusted publishing workflows, there are additional steps and best practices you might consider implementing. For example, setting up [branch protection rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule) can ensure only authorized collaborators can push tags or merge to protected branches, like `main` or `develop`. You can also enforce status checks or require pull request reviews before merging, adding another layer of quality assurance.
+
+
 ## Summary
 
 If you've been holding back on sharing your work, now is the perfect time to try trusted publishing.
 
 - [Introducing 'Trusted Publishers'](https://blog.pypi.org/posts/2023-04-20-introducing-trusted-publishers/) The Python Package Index Blog highlights a more secure publishing method that does not require long-lived passwords or API tokens to be shared with external systems
-- [Publishing to PyPI with a Trusted Publisher](https://docs.pypi.org/trusted-publishers/) The official PyPI documentation to get started with using trusted publishers on PyPI,
+- [Publishing to PyPI with a Trusted Publisher](https://docs.pypi.org/trusted-publishers/) The official PyPI documentation to get started with using trusted publishers on PyPI.
+- [Building and testing Python](https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python#publishing-to-package-registries) in the official GitHub docs.
