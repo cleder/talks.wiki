@@ -1,8 +1,25 @@
-Publishing Python packages used to be a challenge, but not any more, and even better, it has got more secure.
-No more faffing around with username and password, or API tokens, [using CLI tools](https://packaging.python.org/en/latest/guides/distributing-packages-using-setuptools/#uploading-your-project-to-pypi).
-Just tell PyPI the details of your GitHub repository and let Github actions take care of the heavy lifting.
+Publishing Python packages used to be a daunting task, but not any more. Even better, it has become significantly more secure. Gone are the days of juggling usernames, passwords, or API tokens while relying on [CLI tools](https://packaging.python.org/en/latest/guides/distributing-packages-using-setuptools/#uploading-your-project-to-pypi). With trusted publishing, you simply provide PyPI with the details of your GitHub repository, and GitHub Actions takes care of the heavy lifting.
+
+## How to Publish Your Python Package with Trusted Publishing
+
+### Prepare Your Package for Publishing
+
+Ensure your Python package follows PyPI’s packaging guidelines. At a minimum, you’ll need:
+
+- A [~~setup.py or~~ pyproject.toml](https://dev.to/ldrscke/hypermodernize-your-python-package-3d9m "How to convert from setup.py to pyproject.toml") file defining your package metadata.
+- Properly structured code with a clear directory layout.
+- A README file to showcase your project on PyPI.
+
+For a detailed checklist, refer to the [Python Packaging User Guide](https://packaging.python.org/).
+
+### Configure GitHub Actions in Your Repository
 
 
+### Set Up a PyPI Project and Link Your GitHub Repository
+Create an account on [PyPI](https://pypi.org/) if you don’t have one.
+Create a new project for your package on PyPI.
+Navigate to Manage Projects > Your Project > Settings > Trusted Publishing.
+Link your GitHub repository to the PyPI project by providing its name.
 
 
 ## Summary
