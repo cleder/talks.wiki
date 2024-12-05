@@ -14,6 +14,88 @@ For a detailed checklist, refer to the [Python Packaging User Guide](https://pac
 
 ### Configure GitHub Actions in Your Repository
 
+Let's start by creating a new GitHub action `.github/workflows/test-build-publish.yml`.
+
+```yaml
+name: test-build-publish
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+
+  build-and-check-package:
+    name: Build & inspect our package.
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hynek/build-and-inspect-python-package@v2
+```
+
+This [action](https://github.com/hynek/build-and-inspect-python-package) will build your package and uploads the built wheel and the source distribution (`SDist`) as GitHub Actions artefacts.
+
+Next, we add a step to publish to [TestPyPI](https://test.pypi.org/). This step will run whenever a tag is created, ensuring that the build from the previous step has completed successfully. Replace PROJECT_OWNER and PROJECT_NAME with the appropriate values for your repository.
+
+```yaml
+  test-publish:
+    if: >-
+        github.event_name == 'push' &&
+        github.repository == 'PROJECT_OWNER/PROJECT_NAME' &&
+        startsWith(github.ref, 'refs/tags')
+    needs: build-and-check-package
+    name: Test publish on TestPyPI
+    runs-on: ubuntu-latest
+    environment: test-release
+    permissions:
+      id-token: write
+    steps:
+      - name: Download packages built by build-and-check-package
+        uses: actions/download-artifact@v4
+        with:
+          name: Packages
+          path: dist
+
+      - name: Upload package to Test PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+```
+
+This step downloads the artefacts created during the build process and uploads them to TestPyPI for testing.
+
+In the last step, we will upload the package to PyPI when a pull request is merged into the `main` branch.
+
+```yaml
+  publish:
+    if: >-
+      github.event_name == 'push' &&
+      github.repository == 'PROJECT_OWNER/PROJECT_NAME' &&
+      github.ref == 'refs/heads/main'
+    needs: build-and-check-package
+    name: Publish to PyPI
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      id-token: write
+    steps:
+      - name: Download packages built by build-and-check-package
+        uses: actions/download-artifact@v4
+        with:
+          name: Packages
+          path: dist
+
+      - name: Publish distribution 📦 to PyPI for push to main
+        uses: pypa/gh-action-pypi-publish@release/v1
+```
+
+### Configure GitHub Environments
+
+Create a new environment `test-release` by navigating to Settings -> Environments in your GitHub repository.
+
+
 
 ### Set Up a PyPI Project and Link Your GitHub Repository
 Create an account on [PyPI](https://pypi.org/) if you don’t have one.
