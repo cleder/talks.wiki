@@ -5,8 +5,8 @@ The landscape of Python software quality tooling is currently defined by two con
 However, a vital, second category of tools continues to operate in necessary, but isolated, silos. Tools dedicated to architectural enforcement and deep structural metrics, such as:
 
 *   **[import-linter]( https://github.com/seddonym/import-linter/)** (Layered architecture enforcement) 
-*   **[tach(https://github.com/gauge-sh/tach)** (Dependency visualization and enforcement) 
-*   **[complexipy](https://github.com/rohaquinlop/complexipy)**, **[lcom](https://github.com/potfur/lcom)**, and **[cohesion](https://github.com/mschwager/cohesion)** (Metrics for cognitive complexity and class cohesion) 
+*   **[tach](https://github.com/gauge-sh/tach)** (Dependency visualization and enforcement) 
+*   **[complexipy](https://github.com/rohaquinlop/complexipy)**, **[radon](https://github.com/rubik/radon)**, **[lizard](https://github.com/terryyin/lizard)**, **[lcom](https://github.com/potfur/lcom)**, and **[cohesion](https://github.com/mschwager/cohesion)** (Metrics for cognitive complexity and class cohesion) 
 
 These projects address fundamental challenges of code maintainability, evolvability, and architectural debt that extend beyond the scope of fast, stylistic linting. The success of Ruff now presents the opportunity to foster a cross-tool discussion focused not just on syntax, but on *structure*.
 
