@@ -6,7 +6,7 @@
 I developed FastKML to scratch my own itch. I needed to integrate maps in a website.
 In 2012 KML was the de facto standard for visualizing geospatial information on the web.
 GeoJson was in its infancy and not yet supported out of the box by OpenLayers, which was the best choice to embed maps in websites.
-Several other packages existed, but they were either too limited in their scope, no python 3 support, or their performance was not as good as I needed.
+Several other packages existed, but they were either too limited in their scope, no python 3 support, or their performance was not as good as I needed. Performance was a driver so I used lxml instead of the XML DOM which some of the contemporary kml libraries used.
 
 ### Highlight their age and the technical debt that has accumulated over the years.
 
