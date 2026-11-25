@@ -8,6 +8,8 @@ Ruff: all in one,...
 - CI
 - pre-commit
 
+## Complexity
+
 ## Typecheckers
 
 - pyrefly
@@ -38,13 +40,14 @@ APTED tree-edit distance plus LSH catches four clone types: identical, renamed, 
 
 ## Dead Code
 
+https://github.com/albertas/deadcode
+https://github.com/jendrikseipp/vulture
+https://github.com/Apakottur/unref
 
-
-
-
-
+## 
 
 - pyscn
-- 
+- https://github.com/duriantaco/skylos
+
 
 
